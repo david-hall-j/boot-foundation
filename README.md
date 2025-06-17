@@ -1,4 +1,12 @@
+# School Boot
+This project is a set of simple opinionated spring boot modules to help with basic web server
+development
 
+**Features:**
+- Logging
+- Web Exception Handling (with trace IDs)
+- Custom Response Header Interceptor
+- OIDC Session Utilities 
 
 ## Opinions
 
