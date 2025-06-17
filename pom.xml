@@ -62,4 +62,14 @@
         </dependencies>
     </dependencyManagement>
 
+    <scm>
+        <developerConnection>scm:git:ssh://git@stash.cengage.com:7999/mtsboot/school-boot.git</developerConnection>
+        <connection>scm:git:https://git@stash.cengage.com/scm/mtsboot/school-boot.git</connection>
+        <url>https://stash.cengage.com/projects/MTSBOOT/repos/school-boot/browse</url>
+        <tag>HEAD</tag>
+    </scm>
+
+
+
+
 </project>
