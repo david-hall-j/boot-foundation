@@ -6,10 +6,6 @@ banzaiMavenPipeline {
     type: 'cd'
   ]
 
-  slack = [
-          notify: '#mts-ash-build-notification'
-  ]
-
   java = [
       version: 21
   ]
