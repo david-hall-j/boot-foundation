@@ -11,6 +11,8 @@
 
     <artifactId>school-web-starter</artifactId>
 
+    <name>School Boot ::: Web Starter</name>
+
     <dependencies>
         <dependency>
             <groupId>org.springframework.boot</groupId>
