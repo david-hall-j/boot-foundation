@@ -49,17 +49,4 @@
         <tag>HEAD</tag>
     </scm>
 
-    <distributionManagement>
-        <repository>
-            <id>cengage-releases</id>
-            <name>Cengage Releases Repository</name>
-            <url>https://artifactory.cengage.info/artifactory/cengage-releases/</url>
-        </repository>
-        <snapshotRepository>
-            <id>cengage-snapshots</id>
-            <name>Cengage Snapshots Repository</name>
-            <url>https://artifactory.cengage.info/artifactory/cengage-snapshots/</url>
-        </snapshotRepository>
-    </distributionManagement>
-
 </project>
