@@ -6,7 +6,11 @@ development
 - Logging
 - Web Exception Handling (with trace IDs)
 - Custom Response Header Interceptor
-- OIDC Session Utilities 
+- OIDC Session Utilities
+
+### On Dependencies
+
+All Spring dependencies in this project are scoped as 'provided''
 
 ## Opinions
 
