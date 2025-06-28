@@ -5,3 +5,5 @@
 - Analyze dependency try to ensure only 1 version of spring is supported
 - README for each module
 - Feign support + (optional) autoconfiguration framework
+- Configuration options for starter exposed in yml?
+- Snyk issues
