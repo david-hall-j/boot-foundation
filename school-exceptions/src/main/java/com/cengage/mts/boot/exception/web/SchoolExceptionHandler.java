@@ -36,6 +36,8 @@ public abstract class SchoolExceptionHandler extends ResponseEntityExceptionHand
     @ExceptionHandler(SchoolException.class)
     public ResponseEntity<SchoolErrorResponse> handleCalderaException(SchoolException exception, WebRequest request) {
 
+        log.error(exception.getMessage(), exception);
+
         final SchoolErrorResponse schoolErrorResponse = SchoolErrorResponse.builder()
                 .status(exception.getStatus().value())
                 .developerMessage(exception.getMessage())

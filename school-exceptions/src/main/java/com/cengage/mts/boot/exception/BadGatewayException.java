@@ -12,5 +12,9 @@ public class BadGatewayException extends SchoolException {
         super(message, HttpStatus.BAD_GATEWAY);
     }
 
+    public BadGatewayException(Throwable cause) {
+        super("BAD GATEWAY - Error processing upstream request. " + cause.getMessage(), cause, HttpStatus.BAD_GATEWAY);
+    }
+
 }
 

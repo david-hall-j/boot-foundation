@@ -1,14 +1,14 @@
 # School Boot
-This project is a set of simple opinionated spring boot modules to help with basic web server
+This project is a set of simple opinionated Spring Boot modules to help with basic web server
 development.
 
 It assumes the consuming application is using Spring Boot 3.x
 
 **Features:**
-- Logging
-- Web Exception Handling (with trace IDs)
-- Custom Response Header Interceptor
-- OIDC Session Utilities
+- Logging with trace IDs
+- Standardized web exception handling (with trace IDs)
+- Feign client building 
+- OIDC session and User Role utilities 
 
 ### On Dependencies
 
@@ -23,7 +23,7 @@ Otherwise, this library attempts to introduce as few dependencies as possible.
 2. UI should handle the 401/403 login redirect flows
 3. Trace IDs should be included in all web responses as a header (success or error)
 4. Trace IDs should be included in all web exception responses
-5. For web Application code should throw exceptions
+5. For web application code should throw School Boot exceptions provide
 6. Normal Java runtime errors, such as Null Pointer Exceptions or IllegalArgumentExceptions should get handled as 500s and wrapped in a InternalErrorException 500
 7. Feign should be used when building integrations with third party services
-8. If there is an error during a Feign client integration during a web request, that should be captured and wrapped in a BadGatewayException
+8. If there is an error during a Feign client integration with an upstream server, that should be captured and wrapped in a 502 BadGatewayException
