@@ -9,6 +9,7 @@ public final class SchoolErrorResponse {
 
     private int status;
     private String developerMessage;
+    private String frameworkMessage;
     private String traceId;
 
 }

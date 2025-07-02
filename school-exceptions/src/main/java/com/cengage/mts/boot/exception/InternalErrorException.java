@@ -2,10 +2,10 @@ package com.cengage.mts.boot.exception;
 
 import org.springframework.http.HttpStatus;
 
-public class InternalErrorException extends SchoolException {
+public class InternalErrorException extends SchoolWebException {
 
     public InternalErrorException() {
-        super("Internal error", HttpStatus.INTERNAL_SERVER_ERROR);
+        super(HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
     public InternalErrorException(String message) {

@@ -21,7 +21,7 @@ public class SchoolFeignErrorDecoder implements ErrorDecoder {
     public Exception decode(String methodKey, Response response) {
         final Exception defaultException = DEFAULT_ERROR_DECODER.decode(methodKey, response);
 
-        return new BadGatewayException(defaultException);
+        return new BadGatewayException("Error processing upstream request.", defaultException);
 
     }
 }

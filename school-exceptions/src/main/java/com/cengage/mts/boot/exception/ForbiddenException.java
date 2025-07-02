@@ -2,10 +2,10 @@ package com.cengage.mts.boot.exception;
 
 import org.springframework.http.HttpStatus;
 
-public class ForbiddenException extends SchoolException {
+public class ForbiddenException extends SchoolWebException {
 
     public ForbiddenException() {
-        super("Forbidden", HttpStatus.FORBIDDEN);
+        super(HttpStatus.FORBIDDEN);
     }
 
     public ForbiddenException(String message) {

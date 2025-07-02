@@ -2,10 +2,10 @@ package com.cengage.mts.boot.exception;
 
 import org.springframework.http.HttpStatus;
 
-public class AuthenticationException extends SchoolException {
+public class AuthenticationException extends SchoolWebException {
 
     public AuthenticationException() {
-        super("Authentication failed", HttpStatus.UNAUTHORIZED);
+        super(HttpStatus.UNAUTHORIZED);
     }
 
     public AuthenticationException(String message) {

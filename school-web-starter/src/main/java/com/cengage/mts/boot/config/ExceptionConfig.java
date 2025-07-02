@@ -14,7 +14,7 @@ public class ExceptionConfig {
     public static class SchoolExceptionHandlerAdvice extends SchoolExceptionHandler {
 
         public SchoolExceptionHandlerAdvice(Supplier<String> traceIdSupplier) {
-            super(traceIdSupplier);
+            super(traceIdSupplier, true);
         }
 
     }

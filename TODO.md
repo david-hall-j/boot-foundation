@@ -9,3 +9,9 @@
 - Snyk issues
 - Support for Integration tests
 - Add words about manually adding a logback.xml to the resources folder
+- ~~Configurable developer message on the SchoolErrorResponse (i.e. be able to turn it off)~~
+- ~~Standardize default error messages for SchoolExceptions when no message is provided~~
+
+## Options to make configurable
+1. `school.boot.error.includeDeveloperMessage` - default is `true`
+2. `school.boot.error.includeStackTrace` - default is `true`

@@ -1,6 +1,6 @@
 package com.cengage.mts.boot.exception.web;
 
-import com.cengage.mts.boot.exception.SchoolException;
+import com.cengage.mts.boot.exception.SchoolWebException;
 import com.cengage.mts.boot.exception.model.SchoolErrorResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -19,10 +19,10 @@ import java.util.function.Supplier;
  * means once requests are passed to Spring's servlet from java web layer, spring can throw exceptions,
  * those caught here and converted to proper json responses.
  *
- * Other class, {@link SchoolException} does handle exception at security layer, means before request reaches to Spring's dispatch servlet,
- * java web layer does handle security and those exceptions are handled in {@link SchoolException}
+ * Other class, {@link SchoolWebException} does handle exception at security layer, means before request reaches to Spring's dispatch servlet,
+ * java web layer does handle security and those exceptions are handled in {@link SchoolWebException}
  *
- * It is up to the consumer to wire this bean
+ * It is up to the consumer to wire this bean with @ControllerAdvice or @RestControllerAdvice
  *
  * */
 @Slf4j
@@ -30,16 +30,23 @@ import java.util.function.Supplier;
 public abstract class SchoolExceptionHandler extends ResponseEntityExceptionHandler {
 
     private final Supplier<String> traceIdSupplier;
+    private final boolean includeDeveloperMessage;
 
     private static final String ERROR_MESSAGE = "Exception occurred while processing request";
 
-    @ExceptionHandler(SchoolException.class)
-    public ResponseEntity<SchoolErrorResponse> handleCalderaException(SchoolException exception, WebRequest request) {
+    /**
+     * Global uncaught exceptions will be handled as this HTTP status.
+     */
+    private static final HttpStatus GLOBAL_ERROR_STATUS = HttpStatus.INTERNAL_SERVER_ERROR;
+
+    @ExceptionHandler(SchoolWebException.class)
+    public ResponseEntity<SchoolErrorResponse> handleCalderaException(SchoolWebException exception, WebRequest request) {
 
         log.error(exception.getMessage(), exception);
 
         final SchoolErrorResponse schoolErrorResponse = SchoolErrorResponse.builder()
                 .status(exception.getStatus().value())
+                .frameworkMessage(ErrorMessageBuilder.buildFrameworkErrorMessage(exception))
                 .developerMessage(exception.getMessage())
                 .traceId(traceIdSupplier.get())
                 .build();
@@ -57,7 +64,8 @@ public abstract class SchoolExceptionHandler extends ResponseEntityExceptionHand
         log.error(ERROR_MESSAGE, exception);
 
         SchoolErrorResponse schoolErrorResponse = SchoolErrorResponse.builder()
-                .status(HttpStatus.INTERNAL_SERVER_ERROR.value())
+                .status(GLOBAL_ERROR_STATUS.value())
+                .frameworkMessage(ErrorMessageBuilder.buildGlobalExceptionMessage(GLOBAL_ERROR_STATUS, exception))
                 .developerMessage(exception.getMessage())
                 .traceId(traceIdSupplier.get())
                 .build();

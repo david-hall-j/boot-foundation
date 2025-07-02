@@ -2,10 +2,10 @@ package com.cengage.mts.boot.exception;
 
 import org.springframework.http.HttpStatus;
 
-public class BadRequestException extends SchoolException {
+public class BadRequestException extends SchoolWebException {
 
     public BadRequestException() {
-        super("Bad request", HttpStatus.BAD_REQUEST);
+        super(HttpStatus.BAD_REQUEST);
     }
 
     public BadRequestException(String message) {

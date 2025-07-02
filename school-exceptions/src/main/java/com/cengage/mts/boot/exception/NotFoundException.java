@@ -2,10 +2,10 @@ package com.cengage.mts.boot.exception;
 
 import org.springframework.http.HttpStatus;
 
-public class NotFoundException extends SchoolException {
+public class NotFoundException extends SchoolWebException {
 
     public NotFoundException() {
-        super("Not found", HttpStatus.NOT_FOUND);
+        super(HttpStatus.NOT_FOUND);
     }
 
     public NotFoundException(String message) {
