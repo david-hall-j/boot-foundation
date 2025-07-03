@@ -18,3 +18,9 @@ Add the following to the `<dependency>` section of your `pom.xml`:
     <version>${school.boot.version}</version>
 </dependency>
 ```
+
+## Extra
+
+Customize your application runtime by adding a file named `banner.txt` to the `src/main/resources` directory of your project.
+
+Use an [ASCII art generator](https://patorjk.com/software/taag/#p=display&f=Big&t=) to generate a banner to your liking

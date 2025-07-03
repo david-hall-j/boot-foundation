@@ -28,8 +28,10 @@ submit a pull request ot this repository adding a new preset.
 To configure the presets, you can use the `school.boot.logging.preset` property in your `application.properties` or `application.yml` file.
 
 The available presets are:
-- `compact`: A simple one-line text based logging format.
-- `expand`: A more readable multi-line text based logging format; recommended for local development.
+- `basic`: A simple one-line text based logging format that includes the MDC
+- `compact`: Similar to basic, but drops the MDC and other context in favor of clean, aligned log messages.
+- `expand`: Extension of compact; adds the MDC on an additional line and adds a log message separator
+- `pretty`: A more readable multi-line text based logging format; recommended for local development.
 - `json`:  All logs are printed as single-line JSON objects; recommended for server environments.
 
 The default preset is `compact` if not specified.
@@ -40,7 +42,7 @@ Example configuration in `application.yml`:
 school:
   boot:
     logging:
-      preset: expand
+      preset: pretty
 ```
 
 ## Adding New Presets

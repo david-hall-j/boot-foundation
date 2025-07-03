@@ -2,7 +2,7 @@
     <appender name="basic" class="ch.qos.logback.core.ConsoleAppender">
         <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
             <pattern>
-                %highlight(%-5level) %C{50} - [%mdc] %msg %n%throwable
+                %highlight(%-5([%level])) %green(%d{HH:mm:SSS}) %magenta(%C{50}) - %white([%mdc]) %msg %n%highlight(%throwable)
             </pattern>
         </encoder>
     </appender>

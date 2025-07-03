@@ -18,10 +18,12 @@
 - ~~Add optional ascii art support for startup banner~~
 - ~~Logging - more focused MDC / optional MDC~~
 - Feign configuration options
+- Logging request / response bodies in the main message (not just the MDC). This can be solved with custom pattern formatting with %X logback function
+- Include screenshots of each log type in the logging README
 
 ## Options to make configurable
 1. `school.boot.error.includeDeveloperMessage` - default is `true`
-2. `school.boot.error.includeStackTrace` - default is `true`
+2. ~~`school.boot.error.includeStackTrace` - default is `true~~
 3. ~~`school.boot.logging.enabled` - default is `true` - set to false if you want to provide your own logging config in logback.xml~~
 4. ~~`school.boot.logging.preset` - default is `text`~~
 5. ~~Logging - colors on/off~~

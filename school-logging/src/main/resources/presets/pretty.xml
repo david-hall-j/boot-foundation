@@ -1,0 +1,16 @@
+<included>
+    <appender name="pretty" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+            <pattern>%n----------------------- %highlight(%-5([%level])) -----------------------
+%white(%-12([TIMESTAMP])) %green(%d{HH:mm:SSS})
+%white(%-12([LOGGER])) %magenta(%C)
+%white(%-12([MDC]) [%mdc])
+%white(%-12([MESSAGE])) %highlight(%msg %n%throwable)------------------------------------------------------
+            </pattern>
+        </encoder>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="pretty"/>
+    </root>
+</included>
