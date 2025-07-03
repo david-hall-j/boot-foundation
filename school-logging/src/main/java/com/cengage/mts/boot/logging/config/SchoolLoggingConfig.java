@@ -10,6 +10,9 @@ import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandl
 @Configuration
 public class SchoolLoggingConfig {
 
+    /**
+     * For further customization by the consuming context
+     */
     @Bean
     public RequestResponseLoggingFilter.RequestResponseLoggingFilterBuilder defaultSchoolLogFilterBuilder(@Qualifier("requestMappingHandlerMapping") RequestMappingHandlerMapping requestMappingHandlerMapping) {
         return RequestResponseLoggingFilter.builder()

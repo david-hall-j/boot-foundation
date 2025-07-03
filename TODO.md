@@ -20,6 +20,12 @@
 - Feign configuration options
 - Logging request / response bodies in the main message (not just the MDC). This can be solved with custom pattern formatting with %X logback function
 - Include screenshots of each log type in the logging README
+- Web starter -> include version endpoint (configurable location, with sensible default)
+- Web starter -> commit hash endpoint (configurable on/off)
+- ~~SchoolLoggingConfig -> Analyze why we exclude /actuator~~
+- Configuration of actuator that will meet our security requirements 
+- Swagger
+- GSON Customization in web-starter
 
 ## Options to make configurable
 1. `school.boot.error.includeDeveloperMessage` - default is `true`
