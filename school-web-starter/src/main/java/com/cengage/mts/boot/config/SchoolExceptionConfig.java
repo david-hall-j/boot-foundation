@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import java.util.function.Supplier;
 
 @Configuration
-public class ExceptionConfig {
+public class SchoolExceptionConfig {
 
     // This will get Auto-registered by Spring Boot
     @RestControllerAdvice

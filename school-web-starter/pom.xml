@@ -29,6 +29,11 @@
         </dependency>
         <dependency>
             <groupId>com.cengage.mindtapschool.boot</groupId>
+            <artifactId>school-logging</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.cengage.mindtapschool.boot</groupId>
             <artifactId>school-feign</artifactId>
             <version>${project.version}</version>
         </dependency>

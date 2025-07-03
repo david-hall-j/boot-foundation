@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import java.util.function.Supplier;
 
 @Configuration
-public class TraceIdConfig {
+public class SchoolTraceIdConfig {
 
     @Bean
     public Supplier<String> traceIdSupplier() {

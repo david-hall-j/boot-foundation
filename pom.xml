@@ -22,6 +22,7 @@
         <module>school-web-starter</module>
         <module>school-bom</module>
         <module>school-feign</module>
+        <module>school-logging</module>
     </modules>
 
     <properties>

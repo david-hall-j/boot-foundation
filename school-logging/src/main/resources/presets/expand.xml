@@ -1,5 +1,4 @@
 <included>
-
     <appender name="expand" class="ch.qos.logback.core.ConsoleAppender">
         <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
             <pattern>%n---------------------------------------------------
@@ -13,5 +12,4 @@
     <root level="INFO">
         <appender-ref ref="expand"/>
     </root>
-
 </included>

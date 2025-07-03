@@ -1,4 +1,4 @@
-package com.cengage.mts.boot.props;
+package com.cengage.mts.boot.logging.props;
 
 import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;

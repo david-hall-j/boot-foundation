@@ -1,0 +1,8 @@
+<configuration debug="false">
+    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+
+    <springProperty name="preset" source="school.boot.logging.preset" defaultValue="basic"/>
+
+    <include resource="presets/${preset}.xml"/>
+
+</configuration>
