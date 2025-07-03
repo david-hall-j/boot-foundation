@@ -1,0 +1,15 @@
+<included>
+
+    <appender name="basic" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+            <pattern>
+                %highlight(%-5level) %C{50} - [%mdc] %msg %n%throwable
+            </pattern>
+        </encoder>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="basic"/>
+    </root>
+
+</included>

@@ -11,7 +11,20 @@
 - Add words about manually adding a logback.xml to the resources folder
 - ~~Configurable developer message on the SchoolErrorResponse (i.e. be able to turn it off)~~
 - ~~Standardize default error messages for SchoolExceptions when no message is provided~~
+- Tests!
+- ~~Configurable logback.xml JSON vs text~~
+- Split logging into its own module?
+- Common config prop approach for all modules
+- Add optional ascii art support for startup banner
+- Logging - more focused MDC / optional MDC
+- 
 
 ## Options to make configurable
 1. `school.boot.error.includeDeveloperMessage` - default is `true`
 2. `school.boot.error.includeStackTrace` - default is `true`
+3. `school.boot.logging.enabled` - default is `true` - set to false if you want to provide your own logging config in logback.xml
+4. ~~`school.boot.logging.preset` - default is `text`~~
+5. ~~Logging - colors on/off~~
+6. ~~Logging - include MDC~~
+7. ~~Logging - include Logger~~
+8. ~~Logging - fully custom configurable/pluggable pattern~~

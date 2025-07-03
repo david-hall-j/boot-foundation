@@ -1,6 +1,7 @@
 package com.cengage.mts.boot.config;
 
 import com.cengage.iam.spring.boot.logging.filter.RequestResponseLoggingFilter;
+import com.cengage.mts.boot.props.SchoolLoggingProps;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -24,4 +25,10 @@ public class LoggingConfig {
             @Qualifier("defaultSchoolLogFilterBuilder") RequestResponseLoggingFilter.RequestResponseLoggingFilterBuilder baseBuilder) {
         return baseBuilder.build();
     }
+
+    @Bean
+    public SchoolLoggingProps schoolLoggingProps() {
+        return new SchoolLoggingProps();
+    }
+
 }

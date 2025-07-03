@@ -1,3 +1,0 @@
-## Auto Configure
-org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
-    com.cengage.mts.boot.config.SchoolWebStarterAutoConfiguration

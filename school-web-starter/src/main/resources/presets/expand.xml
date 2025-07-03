@@ -1,0 +1,17 @@
+<included>
+
+    <appender name="expand" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+            <pattern>%n---------------------------------------------------
+%-8([LOGGER]) %C
+%-8([MDC]) [%mdc]
+%highlight(%-8([%level]) %msg %throwable)
+            </pattern>
+        </encoder>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="expand"/>
+    </root>
+
+</included>

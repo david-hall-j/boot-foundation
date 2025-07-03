@@ -1,0 +1,15 @@
+<included>
+
+    <appender name="json" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="net.logstash.logback.encoder.LogstashEncoder">
+            <!-- Following is custom provider for writing MDC values into log event -->
+            <provider class="com.cengage.iam.spring.boot.logging.logback.mdc.JsonMdcProvider"/>
+            <!-- Custom provider ends here -->
+        </encoder>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="json"/>
+    </root>
+
+</included>

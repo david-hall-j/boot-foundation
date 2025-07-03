@@ -1,7 +1,7 @@
 package com.cengage.mts.boot.config;
 
 import com.cengage.iam.spring.boot.logging.filter.Constants;
-import com.cengage.mts.boot.trace.TraceIdResponseInterceptor;
+import com.cengage.mts.boot.web.TraceIdResponseInterceptor;
 import org.slf4j.MDC;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

@@ -30,6 +30,8 @@
         <spring-boot.version>3.5.3</spring-boot.version>
         <openfeign.version>13.6</openfeign.version>
         <iam.spring.version>2.9.0</iam.spring.version>
+        <logback.version>7.4</logback.version>
+        <janino.version>3.1.12</janino.version>
         <lombok.version>1.18.32</lombok.version>
     </properties>
 
