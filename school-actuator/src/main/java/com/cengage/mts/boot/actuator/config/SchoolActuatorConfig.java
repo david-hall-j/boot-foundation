@@ -1,16 +1,22 @@
 package com.cengage.mts.boot.actuator.config;
 
+import com.cengage.mts.boot.actuator.endpoints.GitCommitHashEndpoint;
+import com.cengage.mts.boot.actuator.endpoints.VersionEndpoint;
 import com.cengage.mts.boot.actuator.props.SchoolActuatorEndpointProps;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.actuate.autoconfigure.endpoint.web.WebEndpointAutoConfiguration;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnResource;
+import org.springframework.boot.info.BuildProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.support.PropertySourcesPlaceholderConfigurer;
 import org.springframework.core.io.ClassPathResource;
 
 @Configuration
-// This is a crude conditional check to ensure that the consuming context
+// This conditional checks that the consuming context
 // has the spring-boot-starter-actuator dependency on the classpath
 @ConditionalOnClass(WebEndpointAutoConfiguration.class)
 public class SchoolActuatorConfig {
@@ -18,6 +24,13 @@ public class SchoolActuatorConfig {
     @Bean
     public SchoolActuatorEndpointProps schoolActuatorProps() {
         return new SchoolActuatorEndpointProps();
+    }
+
+    @Bean
+    @ConditionalOnResource(resources = "classpath:META-INF/build-info.properties")
+    @ConditionalOnProperty("school.boot.actuator.endpoints.version")
+    public VersionEndpoint versionEndpoint(BuildProperties buildProperties) {
+        return new VersionEndpoint(buildProperties);
     }
 
     /**
@@ -38,6 +51,13 @@ public class SchoolActuatorConfig {
         propsConfig.setIgnoreUnresolvablePlaceholders(true);
 
         return propsConfig;
+    }
+
+    @Bean
+    @ConditionalOnBean(PropertySourcesPlaceholderConfigurer.class)
+    @ConditionalOnProperty("school.boot.actuator.endpoints.commithash")
+    public GitCommitHashEndpoint gitCommitHashEndpoint(@Value("${git.commit.id}") String commitHash) {
+        return new GitCommitHashEndpoint(commitHash);
     }
 
 

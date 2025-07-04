@@ -29,6 +29,7 @@
 - School Boot actuator - optional config to auto configure the Spring Actuator? 
 - Investigate building a parent pom to have greater inheritence from parent to child (plugins)
 - School Boot actuator - make the entire module/configuration conditional on if Spring Actuator is present and enabled
+- Look at streamlining the way that the RestControllerAdvice components are registered for Exception and tracing in web (similar to actuator)
 
 ## Options to make configurable
 1. `school.boot.error.includeDeveloperMessage` - default is `true`
