@@ -23,6 +23,7 @@
         <module>school-bom</module>
         <module>school-feign</module>
         <module>school-logging</module>
+        <module>school-actuator</module>
     </modules>
 
     <properties>
@@ -31,6 +32,7 @@
         <spring-boot.version>3.5.3</spring-boot.version>
         <openfeign.version>13.6</openfeign.version>
         <iam.spring.version>2.10.0-SNAPSHOT</iam.spring.version>
+        <!-- TOOD make sure logback and janino are updated to latest versions -->
         <logback.version>7.4</logback.version>
         <janino.version>3.1.12</janino.version>
         <lombok.version>1.18.32</lombok.version>

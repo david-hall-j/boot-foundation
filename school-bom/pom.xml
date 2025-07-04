@@ -35,6 +35,11 @@
             </dependency>
             <dependency>
                 <groupId>com.cengage.mindtapschool.boot</groupId>
+                <artifactId>school-actuator</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.cengage.mindtapschool.boot</groupId>
                 <artifactId>school-web-starter</artifactId>
                 <version>${project.version}</version>
             </dependency>

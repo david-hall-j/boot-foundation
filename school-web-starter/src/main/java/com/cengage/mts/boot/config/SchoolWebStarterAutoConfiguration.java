@@ -1,6 +1,7 @@
 package com.cengage.mts.boot.config;
 
 import com.cengage.iam.spring.boot.logging.filter.Constants;
+import com.cengage.mts.boot.actuator.config.SchoolActuatorConfig;
 import com.cengage.mts.boot.exception.web.SchoolExceptionHandler;
 import com.cengage.mts.boot.feign.config.SchoolFeignConfig;
 import com.cengage.mts.boot.logging.config.SchoolLoggingConfig;
@@ -16,7 +17,7 @@ import java.util.function.Supplier;
 
 @AutoConfiguration
 @ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.SERVLET)
-@Import({SchoolLoggingConfig.class, SchoolFeignConfig.class})
+@Import({SchoolLoggingConfig.class, SchoolFeignConfig.class, SchoolActuatorConfig.class})
 public class SchoolWebStarterAutoConfiguration {
 
     @Bean
