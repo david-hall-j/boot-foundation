@@ -1,6 +1,5 @@
 package com.cengage.mts.boot.actuator.endpoints;
 
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.actuate.endpoint.annotation.Endpoint;
 import org.springframework.boot.actuate.endpoint.annotation.ReadOperation;
 import org.springframework.context.annotation.Bean;
@@ -17,7 +16,7 @@ public class GitCommitHashEndpoint {
      *                   git-commit-id-maven-plugin, which is included in JAX-RS Boot. The value will be
      *                   stored within git.properties.
      */
-    public GitCommitHashEndpoint(@Value("${git.commit.id}") String commitHash) {
+    public GitCommitHashEndpoint(String commitHash) {
         this.commitHash = commitHash;
     }
 

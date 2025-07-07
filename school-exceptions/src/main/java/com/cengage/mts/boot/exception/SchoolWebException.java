@@ -22,4 +22,14 @@ public class SchoolWebException extends RuntimeException {
         this.status = status;
     }
 
+    //@Override
+    //public ProblemDetail getBody() {
+    //    return ProblemDetail.forStatusAndDetail(status, getMessage());
+    //}
+    //
+    //@Override
+    //public HttpStatusCode getStatusCode() {
+    //    return HttpStatus.BAD_GATEWAY;
+    //}
+
 }

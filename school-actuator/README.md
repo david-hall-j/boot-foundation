@@ -62,7 +62,7 @@ This will generate a `build-info.properties` file in the build output directory,
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-maven-plugin</artifactId>
     <configuration>
-        <mainClass>com.cengage.mts.boot.SchoolBootRuntime</mainClass>
+        <mainClass>com.cengage.mts.boot.runtime.SchoolBootRuntime</mainClass>
         <layout>JAR</layout>
     </configuration>
 
