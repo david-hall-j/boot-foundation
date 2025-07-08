@@ -2,17 +2,12 @@
 
 This module provides endpoints to be added to the Spring Boot Actuator.
 
-It exposes the option to enable the following endpoints:
+It adds the option to enable the following endpoints:
 
 1) `/actuator/version` - Returns the version of the application
 2) `/actuator/commithash` - Returns the latt commit hash the application was built from
 
-## Usage
-
-The configuration and setup for these actuator endpoints is more involved than simple
-autoconfiguration and config properties. The following steps are required
-
-### 1. Add the `school-actuator` dependency to your application runtime
+##  Maven Dependency
 ```xml
 <dependency>
     <groupId>org.school.boot</groupId>
@@ -20,42 +15,19 @@ autoconfiguration and config properties. The following steps are required
     <version>${school.boot.version}</version>
 </dependency>
 ```
-### 2. Configure the School Boot actuator properties
-This step builds and registers the proper Spring configs and endpoint beans into the container
-```yaml
-school:
-  boot:
-    actuator:
-      endpoints:
-        version: on
-        commithash: on
-```
 
-### 3. Configure the Spring Boot actuator properties 
-This step ensures the custom School Boot endpoints are included in the Spring Actuator (or not excluded)
-```yaml
-management:
-  endpoints:
-    web:
-      exposure:
-        include: health,version,commithash
-```
+## Build Setup
 
-Note: you could also enable all endpoints by using `include: *` (not recommended for production).
+In order for git and project build metadata to be available to your Spring runtime application, your build
+must be configured to generate the necessary metadata files in the build output. This is typically done using Maven plugins.
 
-### 4. Enable the proper maven plugins
+**The following Maven plugin configuration should be enabled in the pom file where your application runtime jar is built**
 
-This step ensures proper build metadata to support the version endpoint and the commithash endpoint
+### Spring Boot Maven Plugin
 
-**This should be enabled in the pom file where your application runtime jar is built**
+Enable the [Spring Boot Maven Plugin](http://docs.spring.io/spring-boot/maven-plugin/getting-started.html), and configure the `build-info` goal to generate the build information.
 
-#### Version Endpoint - Build Info
-
-For the version endpoint, you need to ensure that the [Spring Boot Maven Plugin](http://docs.spring.io/spring-boot/maven-plugin/getting-started.html) is configured.
-
-It is specifically important to set the `build-info` goal.
-
-This will generate a `build-info.properties` file in the build output directory, which contains the version information of the application.
+This will generate a `build-info.properties` file in the build output directory
 
 ```xml
 <plugin>
@@ -77,8 +49,8 @@ This will generate a `build-info.properties` file in the build output directory,
 </plugin>
 ```
 
-#### Commit Hash Endpoint - Git Commit ID
-For the commit hash endpoint, you need to ensure that the [Git Commit ID Maven Plugin](https://github.com/git-commit-id/git-commit-id-maven-plugin) is configured.
+### `Git Commit ID Maven Plugin`
+Enable the [Git Commit ID Maven Plugin](https://github.com/git-commit-id/git-commit-id-maven-plugin) 
 
 This will set the `git.properties` file in the build output directory with the commit hash and other git metadata.
 
@@ -102,3 +74,41 @@ This will set the `git.properties` file in the build output directory with the c
     </executions>
 </plugin>
 ```
+
+## Configuration
+This step ensures the custom School Boot endpoints are included in the Spring Actuator (or not excluded)
+```yaml
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,version,commithash
+```
+
+Note: you could also enable all endpoints by using `include: *` (not recommended for production).
+
+### Alternative Configuration
+
+For more fine-grained control over 'info' endpoint, you can use the following configuration:
+
+```yaml
+management:
+  info:
+    git:
+      mode: full
+      enabled: true
+    build:
+      enabled: true
+    java:
+      enabled: true
+    os:
+      enabled: true
+```
+
+### References
+
+
+Spring Actuator Info Endpoint:
+
+https://docs.spring.io/spring-boot/reference/actuator/endpoints.html#actuator.endpoints.info.git-commit-information
+https://docs.spring.io/spring-boot/reference/actuator/endpoints.html#actuator.endpoints.info.build-information

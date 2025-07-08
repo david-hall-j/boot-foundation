@@ -13,8 +13,8 @@ public class VersionEndpoint {
 
     private final String version;
 
-    public VersionEndpoint(BuildProperties properties) {
-        version = Optional.ofNullable(properties).map(BuildProperties::getVersion).orElse("UNKNOWN");
+    public VersionEndpoint(BuildProperties buildProperties) {
+        this.version = Optional.ofNullable(buildProperties).map(BuildProperties::getVersion).orElse("UNKNOWN");
         log.info("VersionEndpoint initialized with {}", version);
     }
 
@@ -22,4 +22,5 @@ public class VersionEndpoint {
     public String version() {
         return version;
     }
+
 }

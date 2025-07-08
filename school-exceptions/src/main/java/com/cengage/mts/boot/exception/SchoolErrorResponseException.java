@@ -57,4 +57,5 @@ public class SchoolErrorResponseException extends ErrorResponseException {
         schoolProblemDetail.setTraceId(MDC.get("X-B3-TraceId"));
         return schoolProblemDetail;
     }
+
 }

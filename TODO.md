@@ -25,7 +25,7 @@
 - ~~SchoolLoggingConfig -> Analyze why we exclude /actuator~~
 - Configuration of actuator that will meet our security requirements 
 - Swagger
-- GSON Customization in web-starter
+- !!!GSON Customization in web-starter and/or gson module !!!
 - School Boot actuator - optional config to auto configure the Spring Actuator? 
 - Investigate building a parent pom to have greater inheritence from parent to child (plugins)
 - School Boot actuator - make the entire module/configuration conditional on if Spring Actuator is present and enabled

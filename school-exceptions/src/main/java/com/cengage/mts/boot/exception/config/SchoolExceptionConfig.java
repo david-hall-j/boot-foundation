@@ -15,7 +15,7 @@ import java.util.function.Supplier;
 public class SchoolExceptionConfig {
 
     @Bean
-    @ConditionalOnProperty(value = "school.boot.exception.handler.enabled")
+    @ConditionalOnProperty(value = "school.boot.exception.handler.enabled", matchIfMissing = true)
     public SchoolExceptionHandler schoolExceptionHandler(Supplier<String> traceIdSupplier, SchoolExceptionProps schoolExceptionProps) {
         return new SchoolExceptionHandler(traceIdSupplier, schoolExceptionProps);
     }

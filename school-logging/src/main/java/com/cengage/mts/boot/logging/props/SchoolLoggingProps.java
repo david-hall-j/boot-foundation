@@ -7,6 +7,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 @ConfigurationProperties("school.boot.logging")
 public class SchoolLoggingProps {
 
-    private String preset; // enum?
+    private boolean enabled = true;
+    private String preset = "compact"; // TODO enum?
 
 }

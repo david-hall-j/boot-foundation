@@ -3,11 +3,13 @@ package com.cengage.mts.boot.logging.config;
 import com.cengage.iam.spring.boot.logging.filter.RequestResponseLoggingFilter;
 import com.cengage.mts.boot.logging.props.SchoolLoggingProps;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping;
 
 @Configuration
+@EnableConfigurationProperties(SchoolLoggingProps.class)
 public class SchoolLoggingConfig {
 
     /**
@@ -25,11 +27,5 @@ public class SchoolLoggingConfig {
             @Qualifier("defaultSchoolLogFilterBuilder") RequestResponseLoggingFilter.RequestResponseLoggingFilterBuilder baseBuilder) {
         return baseBuilder.build();
     }
-
-    @Bean
-    public SchoolLoggingProps schoolLoggingProps() {
-        return new SchoolLoggingProps();
-    }
-
 
 }

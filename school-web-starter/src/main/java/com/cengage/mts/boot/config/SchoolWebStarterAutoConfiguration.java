@@ -4,6 +4,7 @@ import com.cengage.iam.spring.boot.logging.filter.Constants;
 import com.cengage.mts.boot.actuator.config.SchoolActuatorAutoConfig;
 import com.cengage.mts.boot.exception.config.SchoolExceptionConfig;
 import com.cengage.mts.boot.feign.config.SchoolFeignConfig;
+import com.cengage.mts.boot.gson.SchoolGsonConfig;
 import com.cengage.mts.boot.logging.config.SchoolLoggingConfig;
 import com.cengage.mts.boot.web.TraceIdResponseInterceptor;
 import org.slf4j.MDC;
@@ -12,7 +13,6 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
-import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.DispatcherServlet;
 
 import java.util.function.Supplier;
@@ -22,7 +22,12 @@ import java.util.function.Supplier;
 @ConditionalOnClass(DispatcherServlet.class) // Key component of Spring MVC
 // This is specifically needed for the ErrorConfiguration
 //@AutoConfigureBefore(ErrorMvcAutoConfiguration.class)
-@Import({SchoolExceptionConfig.class, SchoolLoggingConfig.class, SchoolFeignConfig.class, SchoolActuatorAutoConfig.class})
+@Import({
+        SchoolExceptionConfig.class,
+        SchoolLoggingConfig.class,
+        SchoolFeignConfig.class,
+        SchoolActuatorAutoConfig.class,
+        SchoolGsonConfig.class,})
 public class SchoolWebStarterAutoConfiguration {
 
     @Bean
@@ -31,18 +36,9 @@ public class SchoolWebStarterAutoConfiguration {
         return () -> MDC.get(Constants.X_B3_TRACE_ID);
     }
 
-    //@RestControllerAdvice
-    //public static class SchoolExceptionHandlerAdvice extends SchoolExceptionHandler {
-    //
-    //    public SchoolExceptionHandlerAdvice(Supplier<String> traceIdSupplier) {
-    //        super(traceIdSupplier, true);
-    //    }
-    //
-    //}
-
-    @RestControllerAdvice
-    public static class TraceIdAdvice extends TraceIdResponseInterceptor {
-
+    @Bean
+    public TraceIdResponseInterceptor traceIdResponseInterceptor(Supplier<String> traceIdSupplier) {
+        return new TraceIdResponseInterceptor();
     }
 
 }
