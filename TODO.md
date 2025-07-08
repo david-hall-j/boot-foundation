@@ -33,6 +33,8 @@
 - Rename all Configs to 'Auto' config, and add metadata support for the auto config. Do I want each module to have its own standalone autoconfig appraoch, or is the autoconfigure specifically supplied by the web-starter?
 - Configuration metadata properties
 - Move all Spring configs into the web-starter, or make each one an auto config by itself
+- Analyze Logback and Janino versions and ensure they are updated to latest versions
+
 
 ## Options to make configurable
 1. `school.boot.error.includeDeveloperMessage` - default is `true`
