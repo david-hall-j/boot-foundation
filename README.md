@@ -20,10 +20,11 @@ Otherwise, this library attempts to introduce as few dependencies as possible.
 ## Opinions
 
 1. API should throw 401 for unauthorized access, and 403 for forbidden access. 
-2. UI should handle the 401/403 login redirect flows
-3. Trace IDs should be included in all web responses as a header (success or error)
-4. Trace IDs should be included in all web exception responses
-5. For web application code should throw School Boot exceptions provide
-6. Normal Java runtime errors, such as Null Pointer Exceptions or IllegalArgumentExceptions should get handled as 500s and wrapped in a InternalErrorException 500
-7. Feign should be used when building integrations with third party services
-8. If there is an error during a Feign client integration with an upstream server, that should be captured and wrapped in a 502 BadGatewayException
+2. Avoid using a custom context path (such as /api) for our Spring Boot backends
+3. UI should handle the 401/403 login redirect flows
+4. Trace IDs should be included in all web responses as a header (success or error)
+5. Trace IDs should be included in all web exception responses
+6. For web application code should throw School Boot exceptions provide
+7. Normal Java runtime errors, such as Null Pointer Exceptions or IllegalArgumentExceptions should get handled as 500s and wrapped in a InternalErrorException 500
+8. Feign should be used when building integrations with third party services
+9. If there is an error during a Feign client integration with an upstream server, that should be captured and wrapped in a 502 BadGatewayException

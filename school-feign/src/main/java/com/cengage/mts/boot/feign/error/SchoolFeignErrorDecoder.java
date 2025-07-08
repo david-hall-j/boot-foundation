@@ -10,7 +10,8 @@ import feign.codec.ErrorDecoder;
  *
  * This allows the application to handle the error in a consistent way
  *
- * Note: this feature introduces a dependency on the school-exceptions module
+ * Note: this feature introduces a dependency on the school-exceptions module.
+ * We may consider removing this tight coupling in the future
  *
  */
 public class SchoolFeignErrorDecoder implements ErrorDecoder {

@@ -7,6 +7,9 @@ It adds the option to enable the following endpoints:
 1) `/actuator/version` - Returns the version of the application
 2) `/actuator/commithash` - Returns the latt commit hash the application was built from
 
+Note that a proper configuration for the /actuator/info endpoint will include the data from the above endpoints.
+These endpoints are simply a convenience for applications that do not use the `/actuator/info` endpoint.
+
 ##  Maven Dependency
 ```xml
 <dependency>

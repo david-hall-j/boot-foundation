@@ -11,7 +11,7 @@ import java.nio.charset.Charset;
 import java.util.Set;
 
 @Slf4j
-public class SchoolFeignLogger extends Logger {
+public class SchoolFeignNormalizedLogger extends Logger {
 
     /**
      * Only log the request body for these HTTP methods.

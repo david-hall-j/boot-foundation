@@ -2,7 +2,7 @@ package com.cengage.mts.boot.feign.config;
 
 import com.cengage.mts.boot.feign.SchoolFeign;
 import com.cengage.mts.boot.feign.error.SchoolFeignErrorDecoder;
-import com.cengage.mts.boot.feign.logs.SchoolFeignLogger;
+import com.cengage.mts.boot.feign.logs.SchoolFeignNormalizedLogger;
 import com.google.gson.Gson;
 import feign.Contract;
 import feign.Logger;
@@ -35,7 +35,7 @@ public class SchoolFeignConfig {
 
     @Bean
     public Logger schoolFeignLogger() {
-        return new SchoolFeignLogger();
+        return new SchoolFeignNormalizedLogger();
     }
 
     @Bean
