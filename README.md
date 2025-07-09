@@ -1,4 +1,8 @@
 # School Boot
+
+[![Build Status](https://jenkins-source.cengage.info/buildStatus/icon?job=MTSBOOT%2Fschool-boot%2Fmaster)](https://jenkins-source.cengage.info/job/MTSBOOT/job/school-boot/job/master/)
+
+
 This project is a set of simple opinionated Spring Boot modules to help with basic web server
 development.
 
