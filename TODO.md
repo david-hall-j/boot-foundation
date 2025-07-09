@@ -34,3 +34,4 @@
 - Move all Spring configs into the web-starter, or make each one an auto config by itself
 - ~~Analyze Logback and Janino versions and ensure they are updated to latest versions~~
 - ~~Configuration metadata~~
+- Bring MTS commons into the school-boot project
