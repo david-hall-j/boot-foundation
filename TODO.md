@@ -26,12 +26,12 @@
 - Configuration of actuator that will meet our security requirements 
 - Swagger
 - !!!GSON Customization in web-starter and/or gson module !!!
-- School Boot actuator - optional config to auto configure the Spring Actuator? 
-- Investigate building a parent pom to have greater inheritence from parent to child (plugins)
+- School Boot actuator - optional config to autoconfigure the Spring Actuator? 
+- Investigate building a parent pom to have greater inheritance from parent to child (plugins)
 - School Boot actuator - make the entire module/configuration conditional on if Spring Actuator is present and enabled
 - ~~Look at streamlining the way that the RestControllerAdvice components are registered for Exception and tracing in web (similar to actuator)~~
-- Rename all Configs to 'Auto' config, and add metadata support for the auto config. Do I want each module to have its own standalone autoconfig appraoch, or is the autoconfigure specifically supplied by the web-starter?
-- Configuration metadata properties
+- Rename all Configs to 'Auto' config, and add metadata support for the auto config. Do I want each module to have its own standalone autoconfig approach, or is the autoconfigure specifically supplied by the web-starter?
+- ~~Configuration metadata properties~~
 - Move all Spring configs into the web-starter, or make each one an auto config by itself
 - Analyze Logback and Janino versions and ensure they are updated to latest versions
 
