@@ -25,7 +25,7 @@
         <dependency>
             <groupId>net.logstash.logback</groupId>
             <artifactId>logstash-logback-encoder</artifactId>
-            <version>${logback.version}</version>
+            <version>${logstash.logback.version}</version>
         </dependency>
         <dependency>
             <groupId>org.codehaus.janino</groupId>

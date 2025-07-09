@@ -13,16 +13,13 @@ import feign.gson.GsonDecoder;
 import feign.gson.GsonEncoder;
 import feign.spring.SpringContract;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
+@EnableConfigurationProperties(SchoolFeignProps.class)
 public class SchoolFeignConfig {
-
-    @Bean
-    public SchoolFeignProps schoolFeignProps() {
-        return new SchoolFeignProps();
-    }
 
     @Bean
     public SchoolFeign schoolFeign(

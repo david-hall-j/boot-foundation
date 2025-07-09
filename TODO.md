@@ -2,7 +2,7 @@
 
 - ~~Rename ciam-session-utils to school-session-utils~~
 - ~~Support a BOM approach for school-boot~~
-- ~Analyze dependency try to ensure only 1 version of spring is supported~
+- ~~Analyze dependency try to ensure only 1 version of spring is supported~~
 - ~~README for each module~~
 - ~~Feign support + (optional) autoconfiguration framework~~
 - ~~Configuration options for starter exposed in yml?~~
@@ -19,11 +19,11 @@
 - ~~Logging - more focused MDC / optional MDC~~
 - Feign configuration options
 - Logging request / response bodies in the main message (not just the MDC). This can be solved with custom pattern formatting with %X logback function
-- Include screenshots of each log type in the logging README
+- ~~Include screenshots of each log type in the logging README~~
 - ~~Web starter -> include version endpoint (configurable location, with sensible default)~~
 - ~~Web starter -> commit hash endpoint (configurable on/off)~~
 - ~~SchoolLoggingConfig -> Analyze why we exclude /actuator~~
-- Configuration of actuator that will meet our security requirements 
+- Configuration of actuator for cloud environments that will meet our security requirements 
 - Swagger
 - !!!GSON Customization in web-starter and/or gson module !!!
 - Investigate building a parent pom to have greater inheritance from parent to child (plugins)
@@ -32,16 +32,5 @@
 - Rename all Configs to 'Auto' config, and add metadata support for the auto config. Do I want each module to have its own standalone autoconfig approach, or is the autoconfigure specifically supplied by the web-starter?
 - ~~Configuration metadata properties~~
 - Move all Spring configs into the web-starter, or make each one an auto config by itself
-- Analyze Logback and Janino versions and ensure they are updated to latest versions
+- ~~Analyze Logback and Janino versions and ensure they are updated to latest versions~~
 - ~~Configuration metadata~~
-
-
-## Options to make configurable
-1. `school.boot.error.includeDeveloperMessage` - default is `true`
-2. ~~`school.boot.error.includeStackTrace` - default is `true~~
-3. ~~`school.boot.logging.enabled` - default is `true` - set to false if you want to provide your own logging config in logback.xml~~
-4. ~~`school.boot.logging.preset` - default is `text`~~
-5. ~~Logging - colors on/off~~
-6. ~~Logging - include MDC~~
-7. ~~Logging - include Logger~~
-8. ~~Logging - fully custom configurable/pluggable pattern~~

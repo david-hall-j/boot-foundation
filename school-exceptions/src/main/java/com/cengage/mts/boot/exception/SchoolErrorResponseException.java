@@ -27,7 +27,7 @@ import java.util.Locale;
  * which kind of defeats the purpose of going with the encapsulation approach
  *
  * No constructors on ErrorResponseException easily expose the RuntimeException message,
- * so if you want a consumer to provide a cusotm message, you need to declare another custom
+ * so if you want a consumer to provide a custom message, you need to declare another custom
  * string field in your concrete exception class
  *
  */

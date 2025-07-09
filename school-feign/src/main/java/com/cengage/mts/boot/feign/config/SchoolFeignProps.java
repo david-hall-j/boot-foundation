@@ -7,7 +7,4 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 @ConfigurationProperties("school.boot.feign")
 public class SchoolFeignProps {
 
-    // Rename this
-    private boolean useCustomLogging;
-
 }

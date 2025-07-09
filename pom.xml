@@ -32,10 +32,10 @@
         <spring-boot.version>3.5.3</spring-boot.version>
         <openfeign.version>13.6</openfeign.version>
         <iam.spring.version>2.9.0</iam.spring.version>
-        <logback.version>7.4</logback.version>
+        <logstash.logback.version>8.1</logstash.logback.version>
         <janino.version>3.1.12</janino.version>
-        <lombok.version>1.18.32</lombok.version>
-        <assertj.version>3.27.1</assertj.version>
+        <lombok.version>1.18.38</lombok.version>
+        <assertj.version>3.27.3</assertj.version>
     </properties>
 
     <dependencyManagement>
@@ -97,7 +97,7 @@
                 <inherited>true</inherited>
                 <configuration>
                     <!-- Suppresses Bytebuddy logging warning during test exeuction -->
-                    <argLine>-XX:+EnableDynamicAgentLoading</argLine>
+                    <argLine>-Xshare:off -XX:+EnableDynamicAgentLoading</argLine>
                 </configuration>
             </plugin>
             <plugin>
@@ -105,8 +105,6 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.12.1</version>
                 <configuration>
-                    <source>1.21</source>
-                    <target>1.21</target>
                     <annotationProcessorPaths>
                         <path>
                             <groupId>org.projectlombok</groupId>
