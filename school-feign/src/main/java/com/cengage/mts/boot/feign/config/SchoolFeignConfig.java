@@ -11,9 +11,8 @@ import feign.codec.Encoder;
 import feign.codec.ErrorDecoder;
 import feign.gson.GsonDecoder;
 import feign.gson.GsonEncoder;
-import feign.spring.SpringContract;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.cloud.openfeign.support.SpringMvcContract;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -23,10 +22,10 @@ public class SchoolFeignConfig {
 
     @Bean
     public SchoolFeign schoolFeign(
-            @Qualifier("schoolFeignLogger") Logger schoolFeignLogger,
-            @Qualifier("schoolFeignEncoder") Encoder schoolFeignEncoder,
-            @Qualifier("schoolFeignDecoder") Decoder schoolFeignDecoder,
-            @Qualifier("schoolFeignErrorDecoder") ErrorDecoder schoolFeignErrorDecoder) {
+            Logger schoolFeignLogger,
+            Encoder schoolFeignEncoder,
+            Decoder schoolFeignDecoder,
+            ErrorDecoder schoolFeignErrorDecoder) {
         return new SchoolFeign(schoolFeignLogger, schoolFeignEncoder, schoolFeignDecoder, schoolFeignErrorDecoder);
     }
 
@@ -51,9 +50,8 @@ public class SchoolFeignConfig {
     }
 
     @Bean
-    public Contract springContract() {
-        return new SpringContract();
+    public Contract springMvcContract() {
+        return new SpringMvcContract();
     }
-
 
 }
