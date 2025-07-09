@@ -13,7 +13,7 @@ public class BadGatewayException extends SchoolWebException {
     }
 
     public BadGatewayException(String message, Throwable cause) {
-        super(message + " - " + cause.getMessage(), cause, HttpStatus.BAD_GATEWAY);
+        super(message, cause, HttpStatus.BAD_GATEWAY);
     }
 
 }
