@@ -42,10 +42,6 @@
             <artifactId>feign-gson</artifactId>
         </dependency>
         <dependency>
-            <groupId>io.github.openfeign</groupId>
-            <artifactId>feign-jaxrs2</artifactId>
-        </dependency>
-        <dependency>
             <groupId>com.cengage.mindtapschool.boot</groupId>
             <artifactId>school-exceptions</artifactId>
             <version>${project.version}</version>
