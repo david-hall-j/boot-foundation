@@ -35,3 +35,5 @@
 - ~~Analyze Logback and Janino versions and ensure they are updated to latest versions~~
 - ~~Configuration metadata~~
 - Bring MTS commons into the school-boot project
+- Feign logging -> configurable
+- Investigate org.springframework.cloud.openfeign.security.OAuth2AccessTokenInterceptor. This could replace our custom implementation

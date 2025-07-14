@@ -2,6 +2,18 @@
 
 This module provides a set of reasonable but opinionated defaults for building [Feign clients](https://github.com/OpenFeign/feign).
 
+It leverages the full [Spring Cloud OpenFeign framework](https://spring.io/projects/spring-cloud-openfeign) for building Feign clients, so that you can take full advantage
+of all the rich configuration options provided by that library.
+
+The dependency tree is the following:
+
+`School Feign` -> `Spring Cloud OpenFeign` -> `OpenFeign`
+
+The School Feign library exposes the `FeignClientBuilder` from the Spring Cloud OpenFeign library as a bean, which allows allows
+consumers a full Java based approach for instantiating Feign clients that still leverages the Spring Cloud OpenFeign
+configuration framework.
+
+
 ### Features
 
 1) Normalized request and response logging
@@ -20,22 +32,48 @@ Add the maven dependency to your project:
 </dependency>
 ```
 
-Inject and utilize the provided `SchoolFeign` bean to create Feign clients with the standardized Java configuration:
+### Method 1: Meta programming approach using `@FeignClient` 
+
+This is straight from the [Spring Cloud OpenFeign documentation](https://spring.io/projects/spring-cloud-openfeign#overview).
+
+Add `@EnableFeignClients` to your Spring Boot application class, and then utilize the `@FeignClient` annotation to define your Feign clients.
+
+Use the `name` attribute to link your client with a set of configuration properties in your `application.yml` or `application.properties` file if needed.
+
+### Method 2: Explicit bean declaration using `FeignClientBuilder`
+
+Inject and utilize the provided `FeignClientBuilder` bean in your own `@Configuration` class to create Feign clients 
+with the standardized Java configuration:
 
 ```java
     @Bean
-    public CcsContract ccsContract(SchoolFeign schoolFeign) {
-        return schoolFeign.builder()
-                .target(CcsContract.class, "https://courseservices-v2-int.cengage.info");
-}
+    public CcsJakartaClient ccsClientJakarta(FeignClientBuilder feignClientBuilder) {
+        return feignClientBuilder.forType(CcsJakartaClient.class, "ccsJakartaClient")
+                .customize(builder -> {
+                    builder.contract(new JAXRS3Contract());
+                })
+                .build();
+    }
 ```
 
-Note: the builder provided by `SchoolFeign` is simply a customized `Feign.Builder` instance, so you can use it to further configure the Feign client as needed.
+Similar to the above approach, the 'name' attribute links your FeignClient bean with any external configuration properties you may have defined in your `application.yml` or `application.properties` file.
 
-You can read more about Feign in the [Feign documentation](https://github.com/OpenFeign/feign)
+### Default School Feign Configuration
 
-### Opinions
+```properties
+spring.cloud.openfeign.client.config.default.logger-level=full
+spring.cloud.openfeign.client.config.default.error-decoder=com.cengage.mts.boot.feign.error.SchoolFeignErrorDecoder
+spring.cloud.openfeign.client.config.default.encoder=feign.gson.GsonEncoder
+spring.cloud.openfeign.client.config.default.decoder=feign.gson.GsonDecoder
+```
 
-- Use Java based Feign approach to build your Feign clients
+#### Opinions For School Feign
+
+- Prefer the Java based Feign approach to build your Feign clients
 - Assumes GSON is the serialization library of choice
 - Errors from Feign clients should be handled as 502
+
+
+### Documentation References
+
+- https://docs.spring.io/spring-cloud-openfeign/reference/spring-cloud-openfeign.html

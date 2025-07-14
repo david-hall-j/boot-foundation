@@ -1,4 +1,4 @@
-package com.cengage.mts.boot.feign.logs;
+package com.cengage.mts.boot.feign.logger;
 
 import feign.Logger;
 import feign.Request;
@@ -25,6 +25,9 @@ public class SchoolFeignNormalizedLogger extends Logger {
     @Override
     protected void logRequest(String configKey, Level logLevel, Request request) {
 
+        if (logLevel == Level.NONE) {
+            return;
+        }
         // Regarding Log Level: Feign will not call these methods at all if the Logger.Level is set to NONE.
 
         StringBuilder logEntry = new StringBuilder();
@@ -57,6 +60,10 @@ public class SchoolFeignNormalizedLogger extends Logger {
     @Override
     protected Response logAndRebufferResponse(String configKey, Level logLevel, Response response, long elapsedTime)
             throws IOException {
+
+        if (logLevel == Level.NONE) {
+           return response;
+        }
 
         StringBuilder logEntry = new StringBuilder();
         logEntry.append("Feign response (incoming)");
