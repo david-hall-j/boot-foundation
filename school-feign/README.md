@@ -9,10 +9,9 @@ The dependency tree is the following:
 
 `School Feign` -> `Spring Cloud OpenFeign` -> `OpenFeign`
 
-The School Feign library exposes the `FeignClientBuilder` from the Spring Cloud OpenFeign library as a bean, which allows allows
-consumers a full Java based approach for instantiating Feign clients that still leverages the Spring Cloud OpenFeign
+The School Feign library exposes a `FeignClientBuilder` bean from the Spring Cloud OpenFeign library, which allows
+consumers to utilize a full Java based approach for instantiating Feign clients that still leverages the Spring Cloud OpenFeign
 configuration framework.
-
 
 ### Features
 
@@ -32,17 +31,9 @@ Add the maven dependency to your project:
 </dependency>
 ```
 
-### Method 1: Meta programming approach using `@FeignClient` 
+### Method 1: Explicit bean declaration using `FeignClientBuilder` (recommended)
 
-This is straight from the [Spring Cloud OpenFeign documentation](https://spring.io/projects/spring-cloud-openfeign#overview).
-
-Add `@EnableFeignClients` to your Spring Boot application class, and then utilize the `@FeignClient` annotation to define your Feign clients.
-
-Use the `name` attribute to link your client with a set of configuration properties in your `application.yml` or `application.properties` file if needed.
-
-### Method 2: Explicit bean declaration using `FeignClientBuilder`
-
-Inject and utilize the provided `FeignClientBuilder` bean in your own `@Configuration` class to create Feign clients 
+Inject and utilize the provided `FeignClientBuilder` bean in your own `@Configuration` class to create Feign clients
 with the standardized Java configuration:
 
 ```java
@@ -56,7 +47,15 @@ with the standardized Java configuration:
     }
 ```
 
-Similar to the above approach, the 'name' attribute links your FeignClient bean with any external configuration properties you may have defined in your `application.yml` or `application.properties` file.
+### Method 2: Meta programming approach using `@FeignClient` 
+
+This is straight from the [Spring Cloud OpenFeign documentation](https://spring.io/projects/spring-cloud-openfeign#overview).
+
+Add `@EnableFeignClients` to your Spring Boot application class, and then utilize the `@FeignClient` annotation to define your Feign clients.
+
+Use the `name` attribute to link your client with a set of configuration properties in your `application.yml` or `application.properties` file if needed.
+
+Similar to the above approach, the `name` attribute links your FeignClient bean with any external configuration properties you may have defined in your `application.yml` or `application.properties` file.
 
 ### Default School Feign Configuration
 
