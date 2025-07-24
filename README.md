@@ -23,19 +23,20 @@ Otherwise, this library attempts to introduce as few dependencies as possible.
 
 ## Opinions
 
-1. API should throw 401 for unauthorized access, and 403 for forbidden access. 
-2. UI should handle the 401/403 login redirect flows
-3. Avoid using a custom context path (such as /api) for our Spring Boot backends
-4. Trace IDs should be included in all web responses as a header (success or error)
-5. Trace IDs should be included in all web exception responses
-6. Runtime container REST API code should throw School Boot exceptions for standard Web-related errors
+1. REST APIs should be built using Spring MVC web framework (not JaxRS)
+2. API should throw 401 for unauthorized access, and 403 for forbidden access. 
+3. UI should handle the 401/403 login redirect flows
+4. Avoid using a custom context path (such as /api) for our Spring Boot backends
+5. Trace IDs should be included in all web responses as a header (success or error)
+6. Trace IDs should be included in all web exception responses
+7. Runtime container REST API code should throw School Boot exceptions for standard Web-related errors
    - 400 BadRequestException
    - 401 UnauthorizedException
    - 403 ForbiddenException
    - 404 NotFoundException
    - 500 InternalErrorException
    - 502 BadGatewayException
-7. Normal Java runtime errors, such as NullPointerExceptions or IllegalArgumentExceptions can/should get thrown where appropriate; will be handled as 500s
-8. Feign should be used when building integrations with third party services
-9. If there is an error during a Feign client integration with an upstream server, that should be captured and wrapped in a 502 BadGatewayException
+8. Normal Java runtime errors, such as NullPointerExceptions or IllegalArgumentExceptions can/should get thrown where appropriate; will be handled as 500s
+9. Feign should be used when building integrations with third party services
+10. If there is an error during a Feign client integration with an upstream server, that should be captured and wrapped in a 502 BadGatewayException
    - Handled automatically by the FeignErrorDecoder
