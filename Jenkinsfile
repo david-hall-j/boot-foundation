@@ -2,10 +2,6 @@ banzaiMavenPipeline {
 
   artifactStore = "ARTIFACTORY"
 
-  workflow = [
-    type: 'cd'
-  ]
-
   java = [
       version: 21
   ]
