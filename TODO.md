@@ -40,3 +40,4 @@
 - ~~Feign -> expose a registry of Request Interceptors for oauth2~~
 - SchoolFeignOauth2RequestInterceptor -> add logging support
 - Feign -> Testing in a runtime without oauth2 dependency on the classpath
+- Java formatting verifications in CI
