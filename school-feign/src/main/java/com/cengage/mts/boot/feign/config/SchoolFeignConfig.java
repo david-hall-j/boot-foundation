@@ -11,8 +11,7 @@ import feign.gson.GsonDecoder;
 import feign.gson.GsonEncoder;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingClass;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.cloud.openfeign.FeignClientBuilder;
 import org.springframework.context.ApplicationContext;
@@ -27,14 +26,14 @@ import org.springframework.security.oauth2.client.OAuth2AuthorizedClientManager;
 public class SchoolFeignConfig {
 
     @Bean
-    // Is there a better way to do this check?
-    @ConditionalOnMissingClass("com.cengage.mts.boot.feign.SchoolFeignOauthRegistry")
+    @ConditionalOnMissingBean(SchoolFeignOauthRegistry.class)
     public FeignClientBuilder feignClientBuilder(ApplicationContext applicationContext) {
         return new FeignClientBuilder(applicationContext);
     }
 
     @Bean
-    @ConditionalOnClass(SchoolFeignOauthRegistry.class)
+    @ConditionalOnBean(SchoolFeignOauthRegistry.class)
+    // TODO: keep parameters in columns formatting
     public FeignClientBuilder schoolFeignBuilder(ApplicationContext applicationContext,
                                                  SchoolFeignOauthRegistry schoolFeignOauthRegistry) {
         return new SchoolFeignBuilder(applicationContext, schoolFeignOauthRegistry);
