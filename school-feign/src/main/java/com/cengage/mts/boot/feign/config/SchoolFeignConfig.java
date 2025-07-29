@@ -33,7 +33,6 @@ public class SchoolFeignConfig {
 
     @Bean
     @ConditionalOnBean(SchoolFeignOauthRegistry.class)
-    // TODO: keep parameters in columns formatting
     public FeignClientBuilder schoolFeignBuilder(ApplicationContext applicationContext,
                                                  SchoolFeignOauthRegistry schoolFeignOauthRegistry) {
         return new SchoolFeignBuilder(applicationContext, schoolFeignOauthRegistry);
@@ -55,7 +54,8 @@ public class SchoolFeignConfig {
 
     @Bean
     @ConditionalOnBean(OAuth2AuthorizedClientManager.class)
-    public SchoolFeignOauthRegistry schoolFeignOauthRegistry(SchoolFeignClientProperties schoolFeignClientProperties, OAuth2AuthorizedClientManager authorizedClientManager) {
+    public SchoolFeignOauthRegistry schoolFeignOauthRegistry(SchoolFeignClientProperties schoolFeignClientProperties,
+                                                             OAuth2AuthorizedClientManager authorizedClientManager) {
         return new SchoolFeignOauthRegistry(schoolFeignClientProperties, authorizedClientManager);
     }
 
