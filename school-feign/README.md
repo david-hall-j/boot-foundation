@@ -31,6 +31,32 @@ Add the maven dependency to your project:
 </dependency>
 ```
 
+### Configuring OAuth2 Client Support
+
+If your Feign clients need to call OAuth2-protected APIs using the client credentials flow, you should add OAuth2 support to your configuration.
+
+To enable this, define a bean like this:
+
+```java
+@Bean
+public DefaultOAuth2AuthorizedClientManager defaultOAuth2AuthorizedClientManager(
+    InMemoryClientRegistrationRepository clientRegistrationRepository,
+    OAuth2AuthorizedClientRepository oauth2AuthorizedClientRepository) {
+
+  OAuth2AuthorizedClientProvider authorizedClientProvider = OAuth2AuthorizedClientProviderBuilder
+      .builder()
+      .clientCredentials()
+      .build();
+
+  DefaultOAuth2AuthorizedClientManager clientManager = new DefaultOAuth2AuthorizedClientManager(
+      clientRegistrationRepository, oauth2AuthorizedClientRepository);
+
+  clientManager.setAuthorizedClientProvider(authorizedClientProvider);
+
+  return clientManager;
+}
+```
+
 ### Method 1: Explicit bean declaration using `FeignClientBuilder` (recommended)
 
 Inject and utilize the provided `FeignClientBuilder` bean in your own `@Configuration` class to create Feign clients
