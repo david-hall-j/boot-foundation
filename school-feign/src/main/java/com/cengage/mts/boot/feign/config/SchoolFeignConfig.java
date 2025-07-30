@@ -11,8 +11,7 @@ import feign.gson.GsonDecoder;
 import feign.gson.GsonEncoder;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingClass;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.cloud.openfeign.FeignClientBuilder;
 import org.springframework.context.ApplicationContext;
@@ -27,7 +26,7 @@ import org.springframework.security.oauth2.client.OAuth2AuthorizedClientManager;
 public class SchoolFeignConfig {
 
     @Bean
-    @ConditionalOnMissingClass("com.cengage.mts.boot.feign.SchoolFeignOauthRegistry")
+    @ConditionalOnMissingBean(OAuth2AuthorizedClientManager.class)
     public FeignClientBuilder feignClientBuilder(ApplicationContext applicationContext) {
         return new FeignClientBuilder(applicationContext);
     }
