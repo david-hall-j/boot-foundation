@@ -33,7 +33,7 @@ public class SchoolFeignConfig {
     }
 
     @Bean
-    @ConditionalOnClass(SchoolFeignOauthRegistry.class)
+    @ConditionalOnBean(OAuth2AuthorizedClientManager.class)
     public FeignClientBuilder schoolFeignBuilder(ApplicationContext applicationContext,
                                                  SchoolFeignOauthRegistry schoolFeignOauthRegistry) {
         return new SchoolFeignBuilder(applicationContext, schoolFeignOauthRegistry);
