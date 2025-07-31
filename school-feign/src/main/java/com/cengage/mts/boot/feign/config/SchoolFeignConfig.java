@@ -26,13 +26,13 @@ import org.springframework.security.oauth2.client.OAuth2AuthorizedClientManager;
 public class SchoolFeignConfig {
 
     @Bean
-    @ConditionalOnMissingBean(SchoolFeignOauthRegistry.class)
+    @ConditionalOnMissingBean(OAuth2AuthorizedClientManager.class)
     public FeignClientBuilder feignClientBuilder(ApplicationContext applicationContext) {
         return new FeignClientBuilder(applicationContext);
     }
 
     @Bean
-    @ConditionalOnBean(SchoolFeignOauthRegistry.class)
+    @ConditionalOnBean(OAuth2AuthorizedClientManager.class)
     public FeignClientBuilder schoolFeignBuilder(ApplicationContext applicationContext,
                                                  SchoolFeignOauthRegistry schoolFeignOauthRegistry) {
         return new SchoolFeignBuilder(applicationContext, schoolFeignOauthRegistry);
