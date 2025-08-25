@@ -17,10 +17,16 @@ import org.springframework.cloud.openfeign.FeignClientBuilder;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Import;
+import org.springframework.context.annotation.Primary;
 import org.springframework.context.annotation.PropertySource;
 import org.springframework.security.oauth2.client.OAuth2AuthorizedClientManager;
 
 @Configuration
+@Import({
+        // Optional Oauth2 support
+        SchoolFeignOauth2Config.class
+})
 @EnableConfigurationProperties({SchoolFeignClientProperties.class})
 @PropertySource("${spring.info.build.location:classpath:feign-defaults.properties}")
 public class SchoolFeignConfig {
@@ -53,13 +59,7 @@ public class SchoolFeignConfig {
     }
 
     @Bean
-    @ConditionalOnBean(OAuth2AuthorizedClientManager.class)
-    public SchoolFeignOauthRegistry schoolFeignOauthRegistry(SchoolFeignClientProperties schoolFeignClientProperties,
-                                                             OAuth2AuthorizedClientManager authorizedClientManager) {
-        return new SchoolFeignOauthRegistry(schoolFeignClientProperties, authorizedClientManager);
-    }
-
-    @Bean
+    @Primary
     @Qualifier("schoolFeignLogger")
     public Logger schoolFeignLogger() {
         return new SchoolFeignNormalizedLogger();
