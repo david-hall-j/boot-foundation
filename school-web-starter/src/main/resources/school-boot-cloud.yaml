@@ -1,0 +1,4 @@
+school:
+  boot:
+    logging:
+      preset: json

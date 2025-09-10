@@ -28,9 +28,6 @@ import org.springframework.context.annotation.Configuration;
  */
 @Slf4j
 @Configuration
-// This conditional checks that the consuming context
-// has the spring-boot-starter-actuator dependency on the classpath
-@ConditionalOnClass(WebEndpointAutoConfiguration.class)
 public class SchoolActuatorAutoConfig {
 
     @Bean
