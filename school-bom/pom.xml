@@ -20,7 +20,7 @@
             </dependency>
             <dependency>
                 <groupId>com.cengage.mindtapschool.boot</groupId>
-                <artifactId>school-session-utils</artifactId>
+                <artifactId>school-session</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
