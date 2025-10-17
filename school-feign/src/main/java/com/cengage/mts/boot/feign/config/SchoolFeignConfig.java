@@ -9,6 +9,7 @@ import feign.codec.Decoder;
 import feign.codec.Encoder;
 import feign.gson.GsonDecoder;
 import feign.gson.GsonEncoder;
+import feign.okhttp.OkHttpClient;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
@@ -30,6 +31,11 @@ import org.springframework.security.oauth2.client.OAuth2AuthorizedClientManager;
 @EnableConfigurationProperties({SchoolFeignClientProperties.class})
 @PropertySource("${spring.info.build.location:classpath:feign-defaults.properties}")
 public class SchoolFeignConfig {
+
+    @Bean
+    public OkHttpClient client() {
+        return new OkHttpClient();
+    }
 
     @Bean
     @ConditionalOnMissingBean(OAuth2AuthorizedClientManager.class)
