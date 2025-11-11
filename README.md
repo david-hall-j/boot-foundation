@@ -36,7 +36,11 @@ Otherwise, this library attempts to introduce as few dependencies as possible.
    - 404 NotFoundException
    - 500 InternalErrorException
    - 502 BadGatewayException
-8. Normal Java runtime errors, such as NullPointerExceptions or IllegalArgumentExceptions can/should get thrown where appropriate; will be handled as 500s
+8. Normal Java runtime errors, such as NullPointerExceptions or IllegalArgumentExceptions can/should get thrown where appropriate; should be handled as 500s with reasonable messaging
 9. Feign should be used when building integrations with third party services
-10. If there is an error during a Feign client integration with an upstream server, that should be captured and wrapped in a 502 BadGatewayException
-   - Handled automatically by the FeignErrorDecoder
+10. If there is an error during a Feign client integration with an upstream server, it should be captured and wrapped in a 502 BadGatewayException
+    - Handled automatically by the FeignErrorDecoder
+11. When configuring Feign clients, only configure the baseUrl of the service you are integrating with; the service 'path' should be considered part of the source code
+    - This will prevent duplicating the same base URL if there are multiple services mounted there
+    - This creates a common standard for how we configure Feign clients, rather than have some arbitrary amount of service the path params in config and then some in code
+    - If the 'path' needs to be updated, a source code change is required (for example, upgrading from /v2 to /v3)
