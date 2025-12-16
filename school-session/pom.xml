@@ -3,8 +3,9 @@
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>com.cengage.mindtapschool.boot</groupId>
-        <artifactId>school-boot</artifactId>
+        <artifactId>school-parent</artifactId>
         <version>0.2.0-SNAPSHOT</version>
+        <relativePath>../school-parent/pom.xml</relativePath>
     </parent>
 
     <artifactId>school-session</artifactId>
@@ -12,10 +13,6 @@
     <name>School Boot ::: Session Utils</name>
 
     <dependencies>
-        <dependency>
-            <groupId>org.projectlombok</groupId>
-            <artifactId>lombok</artifactId>
-        </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
@@ -30,6 +27,10 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-oauth2-client</artifactId>
             <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cengage.mindtapschool.boot</groupId>
+            <artifactId>school-test</artifactId>
         </dependency>
     </dependencies>
 

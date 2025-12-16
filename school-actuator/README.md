@@ -24,9 +24,29 @@ These endpoints are simply a convenience for applications that do not use the `/
 In order for git and project build metadata to be available to your Spring runtime application, your build
 must be configured to generate the necessary metadata files in the build output. This is typically done using Maven plugins.
 
-**The following Maven plugin configuration should be enabled in the pom file where your application runtime jar is built**
+**The following Maven plugin configuration(s) should be enabled in the pom file where your executable application runtime jar is built**
 
-### Spring Boot Maven Plugin
+### Executable Application Build Plugins
+
+```xml
+<build>
+    <plugins>
+        <plugin>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-maven-plugin</artifactId>
+        </plugin>
+        <plugin>
+            <groupId>io.github.git-commit-id</groupId>
+            <artifactId>git-commit-id-maven-plugin</artifactId>
+        </plugin>
+    </plugins>
+</build>
+```
+
+**Both of these plugins are configured in the `<pluginManagement>` section of the `school-parent` pom.**
+**If this parent pom is used, no further configuration is necessary. See below for further discussion**
+
+#### Spring Boot Maven Plugin
 
 Enable the [Spring Boot Maven Plugin](http://docs.spring.io/spring-boot/maven-plugin/getting-started.html), and configure the `build-info` goal to generate the build information.
 
@@ -52,7 +72,7 @@ This will generate a `build-info.properties` file in the build output directory
 </plugin>
 ```
 
-### `Git Commit ID Maven Plugin`
+#### Git Commit ID Maven Plugin
 Enable the [Git Commit ID Maven Plugin](https://github.com/git-commit-id/git-commit-id-maven-plugin) 
 
 This will set the `git.properties` file in the build output directory with the commit hash and other git metadata.
@@ -78,7 +98,7 @@ This will set the `git.properties` file in the build output directory with the c
 </plugin>
 ```
 
-## Configuration
+## Application Configuration
 This step ensures the custom School Boot endpoints are included in the Spring Actuator (or not excluded)
 ```yaml
 management:

@@ -3,8 +3,9 @@
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>com.cengage.mindtapschool.boot</groupId>
-        <artifactId>school-boot</artifactId>
+        <artifactId>school-parent</artifactId>
         <version>0.2.0-SNAPSHOT</version>
+        <relativePath>../school-parent/pom.xml</relativePath>
     </parent>
 
     <artifactId>school-web-starter</artifactId>
@@ -19,27 +20,26 @@
         <dependency>
             <groupId>com.cengage.mindtapschool.boot</groupId>
             <artifactId>school-exceptions</artifactId>
-            <version>${project.version}</version>
         </dependency>
         <dependency>
             <groupId>com.cengage.mindtapschool.boot</groupId>
             <artifactId>school-session</artifactId>
-            <version>${project.version}</version>
         </dependency>
         <dependency>
             <groupId>com.cengage.mindtapschool.boot</groupId>
             <artifactId>school-logging</artifactId>
-            <version>${project.version}</version>
         </dependency>
         <dependency>
             <groupId>com.cengage.mindtapschool.boot</groupId>
             <artifactId>school-feign</artifactId>
-            <version>${project.version}</version>
         </dependency>
         <dependency>
             <groupId>com.cengage.mindtapschool.boot</groupId>
             <artifactId>school-actuator</artifactId>
-            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.cengage.mindtapschool.boot</groupId>
+            <artifactId>school-test</artifactId>
         </dependency>
     </dependencies>
 

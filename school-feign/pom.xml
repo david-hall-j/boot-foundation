@@ -3,8 +3,9 @@
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>com.cengage.mindtapschool.boot</groupId>
-        <artifactId>school-boot</artifactId>
+        <artifactId>school-parent</artifactId>
         <version>0.2.0-SNAPSHOT</version>
+        <relativePath>../school-parent/pom.xml</relativePath>
     </parent>
 
     <artifactId>school-feign</artifactId>
@@ -54,15 +55,11 @@
         <dependency>
             <groupId>com.cengage.mindtapschool.boot</groupId>
             <artifactId>school-exceptions</artifactId>
-            <version>${project.version}</version>
         </dependency>
-<!--        <dependency>-->
-<!--            <groupId>org.springframework.security</groupId>-->
-<!--            <artifactId>spring-security-oauth2-client</artifactId>-->
-<!--            <version>6.5.0</version> &lt;!&ndash; TODO analyze this &ndash;&gt;-->
-<!--            <scope>compile</scope>-->
-<!--            <optional>true</optional>-->
-<!--        </dependency>-->
+        <dependency>
+            <groupId>com.cengage.mindtapschool.boot</groupId>
+            <artifactId>school-test</artifactId>
+        </dependency>
     </dependencies>
 
 </project>

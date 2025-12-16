@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Note: parent is cengage-parent directly; no inheritance up into school-reactor  -->
+    <parent>
+        <groupId>com.cengage</groupId>
+        <artifactId>cengage-parent</artifactId>
+        <version>4.3.0</version>
+    </parent>
+
+    <groupId>com.cengage.mindtapschool.boot</groupId>
+    <artifactId>school-parent</artifactId>
+    <version>0.2.0-SNAPSHOT</version>
+
+    <packaging>pom</packaging>
+
+    <name>School Boot ::: Parent</name>
+
+    <properties>
+        <java.version>21</java.version>
+        <maven.compiler.release>${java.version}</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <!-- This concept is lifted from spring-boot-starter-parent -->
+        <!-- It is recommended for the inheriting pom to declare start-class property explicitly -->
+        <!-- If not specified, Spring will automatically search for the main class - but this
+        can lead to ambiguity in the build -->
+        <start-class />
+        <spring-boot.run.main-class>${start-class}</spring-boot.run.main-class>
+        <spring.boot.version>3.5.5</spring.boot.version>
+        <openfeign.version>13.6</openfeign.version>
+        <!-- Re-declaring lombok version was the only way I could find to ensure that the
+        compile time lombok dependency and the annotation processor version were the same -->
+        <!-- If Spring Book version is upgraded, this version should also be checked to remain in sync -->
+        <lombok.version>1.18.38</lombok.version>
+        <git.commit.id.plugin.version>9.0.1</git.commit.id.plugin.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring.boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>io.github.openfeign</groupId>
+                <artifactId>feign-bom</artifactId>
+                <version>${openfeign.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.cengage.mindtapschool.boot</groupId>
+                <artifactId>school-bom</artifactId>
+                <!--<version>${project.version}</version>-->
+                <version>0.2.0-SNAPSHOT</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>${lombok.version}</version>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <configuration>
+                        <!-- Suppresses Bytebuddy logging warning during test execution -->
+                        <argLine>-Xshare:off -XX:+EnableDynamicAgentLoading</argLine>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <configuration>
+                        <parameters>true</parameters>
+                        <annotationProcessorPaths>
+                            <path>
+                                <groupId>org.projectlombok</groupId>
+                                <artifactId>lombok</artifactId>
+                                <version>${lombok.version}</version>
+                            </path>
+                            <path>
+                                <groupId>org.springframework.boot</groupId>
+                                <artifactId>spring-boot-configuration-processor</artifactId>
+                                <version>${spring.boot.version}</version>
+                            </path>
+                        </annotationProcessorPaths>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                    <version>${spring.boot.version}</version>
+                    <configuration>
+                        <mainClass>${spring-boot.run.main-class}</mainClass>
+                    </configuration>
+                    <executions>
+                        <execution>
+                            <goals>
+                                <goal>repackage</goal>
+                                <goal>build-info</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
+                <plugin>
+                    <groupId>io.github.git-commit-id</groupId>
+                    <artifactId>git-commit-id-maven-plugin</artifactId>
+                    <version>${git.commit.id.plugin.version}</version>
+                    <configuration>
+                        <generateGitPropertiesFile>true</generateGitPropertiesFile>
+                        <failOnNoGitDirectory>false</failOnNoGitDirectory>
+                    </configuration>
+                    <executions>
+                        <execution>
+                            <id>git-properties</id>
+                            <goals>
+                                <goal>revision</goal>
+                            </goals>
+                            <phase>initialize</phase>
+                        </execution>
+                    </executions>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+            </plugin>
+        </plugins>
+
+    </build>
+
+    <!-- I suspect this block is not needed because it looks as though the Jenkins
+    pipelines publish directly to Artifactory without using maven -->
+    <distributionManagement>
+        <repository>
+            <id>cengage-releases</id>
+            <name>Cengage Releases Repository</name>
+            <url>https://artifactory.cengage.info/artifactory/cengage-releases/</url>
+        </repository>
+        <snapshotRepository>
+            <id>cengage-snapshots</id>
+            <name>Cengage Snapshots Repository</name>
+            <url>https://artifactory.cengage.info/artifactory/cengage-snapshots/</url>
+        </snapshotRepository>
+    </distributionManagement>
+
+    <!-- I think that these blocks are required by the Jenkins pipelines
+    in order to download dependencies from Artifactory -->
+    <repositories>
+        <repository>
+            <id>artifactory</id>
+            <name>artifactory.cengage.info-releases</name>
+            <url>https://artifactory.cengage.info/artifactory/cengage-central-maven</url>
+            <releases>
+                <enabled>true</enabled>
+                <updatePolicy>never</updatePolicy>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </repository>
+    </repositories>
+    <pluginRepositories>
+        <pluginRepository>
+            <id>artifactory</id>
+            <name>artifactory.cengage.info-snapshots</name>
+            <url>https://artifactory.cengage.info/artifactory/cengage-central-maven</url>
+            <releases>
+                <enabled>true</enabled>
+                <updatePolicy>never</updatePolicy>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </pluginRepository>
+    </pluginRepositories>
+
+</project>
