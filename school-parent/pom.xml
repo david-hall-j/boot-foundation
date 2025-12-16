@@ -4,16 +4,17 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <!-- Note: parent is cengage-parent directly; no inheritance up into school-reactor  -->
+    <!-- The reason for having this parent pom:
+     1. Inheriting cengage-parent
+     2. Inheriting distributionManagement, repositories, and pluginRepositories from school-reactor
+     -->
     <parent>
-        <groupId>com.cengage</groupId>
-        <artifactId>cengage-parent</artifactId>
-        <version>4.3.0</version>
+        <groupId>com.cengage.mindtapschool.boot</groupId>
+        <artifactId>school-reactor</artifactId>
+        <version>0.3.0-SNAPSHOT</version>
     </parent>
 
-    <groupId>com.cengage.mindtapschool.boot</groupId>
     <artifactId>school-parent</artifactId>
-    <version>0.3.0-SNAPSHOT</version>
 
     <packaging>pom</packaging>
 
@@ -152,53 +153,5 @@
                 <artifactId>maven-surefire-plugin</artifactId>
             </plugin>
         </plugins>
-
     </build>
-
-    <!-- I suspect this block is not needed because it looks as though the Jenkins
-    pipelines publish directly to Artifactory without using maven -->
-    <distributionManagement>
-        <repository>
-            <id>cengage-releases</id>
-            <name>Cengage Releases Repository</name>
-            <url>https://artifactory.cengage.info/artifactory/cengage-releases/</url>
-        </repository>
-        <snapshotRepository>
-            <id>cengage-snapshots</id>
-            <name>Cengage Snapshots Repository</name>
-            <url>https://artifactory.cengage.info/artifactory/cengage-snapshots/</url>
-        </snapshotRepository>
-    </distributionManagement>
-
-    <!-- I think that these blocks are required by the Jenkins pipelines
-    in order to download dependencies from Artifactory -->
-    <repositories>
-        <repository>
-            <id>artifactory</id>
-            <name>artifactory.cengage.info-releases</name>
-            <url>https://artifactory.cengage.info/artifactory/cengage-central-maven</url>
-            <releases>
-                <enabled>true</enabled>
-                <updatePolicy>never</updatePolicy>
-            </releases>
-            <snapshots>
-                <enabled>true</enabled>
-            </snapshots>
-        </repository>
-    </repositories>
-    <pluginRepositories>
-        <pluginRepository>
-            <id>artifactory</id>
-            <name>artifactory.cengage.info-snapshots</name>
-            <url>https://artifactory.cengage.info/artifactory/cengage-central-maven</url>
-            <releases>
-                <enabled>true</enabled>
-                <updatePolicy>never</updatePolicy>
-            </releases>
-            <snapshots>
-                <enabled>true</enabled>
-            </snapshots>
-        </pluginRepository>
-    </pluginRepositories>
-
 </project>
