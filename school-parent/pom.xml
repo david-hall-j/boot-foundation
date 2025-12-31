@@ -7,6 +7,7 @@
     <!-- The reason for having this parent pom:
      1. Inheriting cengage-parent
      2. Inheriting distributionManagement, repositories, and pluginRepositories from school-reactor
+     3. To make Maven versions:set update versions of all the submodules.
      -->
     <parent>
         <groupId>com.cengage.mindtapschool.boot</groupId>
