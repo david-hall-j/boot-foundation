@@ -13,7 +13,7 @@
 
     <groupId>com.cengage.mindtapschool.boot</groupId>
     <artifactId>school-parent</artifactId>
-    <version>0.2.0-SNAPSHOT</version>
+    <version>0.3.0-SNAPSHOT</version>
 
     <packaging>pom</packaging>
 
@@ -83,7 +83,7 @@
                     <artifactId>maven-surefire-plugin</artifactId>
                     <configuration>
                         <!-- Suppresses Bytebuddy logging warning during test execution -->
-                        <argLine>-Xshare:off -XX:+EnableDynamicAgentLoading</argLine>
+                        <argLine>@{argLine} -Xshare:off -XX:+EnableDynamicAgentLoading</argLine>
                     </configuration>
                 </plugin>
                 <plugin>
