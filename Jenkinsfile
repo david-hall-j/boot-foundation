@@ -1,4 +1,5 @@
 banzaiMavenPipeline {
+  agent = 'al2023-docker'
 
   artifactStore = "ARTIFACTORY"
 
