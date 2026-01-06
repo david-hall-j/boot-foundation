@@ -1,0 +1,14 @@
+school:
+  boot:
+    cors:
+      enabled: true
+      paths:
+        - path: /test/cors/default-cors
+          allowed-origins: http://localhost:3000,http://localhost:3002
+        - path: /test/cors/custom-cors
+          allowed-origins: http://localhost:3000
+          allowed-methods:
+            - GET
+            - POST
+            - PUT
+          allow-credentials: true

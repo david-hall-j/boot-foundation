@@ -46,3 +46,37 @@ Features enabled for all profiles.
 Features enabled with `cloud` Spring profile.
 
 * JSON logs format.
+
+## CORS
+
+An optional feature of this starter is a CORS-related configuration for the scenarios when API should be called from different UI applications.
+
+To integrate this feature with Spring Security, make sure to enable CORS via:
+```java
+@Bean
+public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    return http.cors(withDefaults());
+}
+```
+
+Sample configuration:
+
+```yaml
+school:
+  boot:
+    cors:
+      enabled: true
+      paths:
+        - path: /teachers/**
+          allowed-origins: https://ui-app-0.cengage.com,https://ui-app-1.cengage.com
+        - path: /students/**
+          allowed-origins: http://ui-app-2.cengage.com
+          allowed-methods:
+            - GET
+            - POST
+            - PUT
+          allow-credentials: true
+```
+
+For all supported properties and their defaults, check [CorsProperties](src/main/java/com/cengage/mts/boot/cors/CorsProperties.java) class.
+

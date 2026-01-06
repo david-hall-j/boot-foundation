@@ -2,6 +2,7 @@ package com.cengage.mts.boot.config;
 
 import com.cengage.iam.spring.boot.logging.filter.Constants;
 import com.cengage.mts.boot.actuator.config.SchoolActuatorAutoConfig;
+import com.cengage.mts.boot.cors.SchoolCorsConfig;
 import com.cengage.mts.boot.exception.config.SchoolExceptionConfig;
 import com.cengage.mts.boot.feign.config.SchoolFeignConfig;
 import com.cengage.mts.boot.gson.SchoolGsonConfig;
@@ -27,7 +28,9 @@ import java.util.function.Supplier;
         SchoolLoggingConfig.class,
         SchoolFeignConfig.class,
         SchoolActuatorAutoConfig.class,
-        SchoolGsonConfig.class,})
+        SchoolGsonConfig.class,
+        SchoolCorsConfig.class,
+})
 public class SchoolWebStarterAutoConfiguration {
 
     @Bean
