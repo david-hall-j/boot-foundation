@@ -1,3 +1,13 @@
+# 0.3
+###### 2026-01-07
+
+- Pull request #24: IREP-223 - added Swagger UI feature
+- Pull request #21: IREP-225 - added RedisHolder to school-test
+- Pull request #22: IREP-224 - CORS configuration
+- IREP-590 - 3rd bullet for reactor inheritance
+- Pull request #17: Update school-parent pom to inherit from school-reactor - this prevents repeating the distributionManagement, repositories, and pluginRepositories, as well as cengage-parent Merge in MTSBOOT/school-boot from school-parent-update to release/0.2 Squashed commit of the following: commit 63075cab482661b108c26f52f9d63e757b1fd466 Author: David Hall <david.hall@cengage.com> Date: Tue Dec 16 11:12:30 2025 -0500 Update school-parent pom to inherit from school-reactor - this prevents repeating the distributionManagement, repositories, and pluginRepositories, as well as cengage-parent
+- IREP-590 - updated versions; added argLine
+
 # 0.2
 ###### 2025-12-16
 
