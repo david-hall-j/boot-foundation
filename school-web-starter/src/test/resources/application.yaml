@@ -1,5 +1,7 @@
 school:
   boot:
+    application:
+      name: Boot Test App
     cors:
       enabled: true
       paths:

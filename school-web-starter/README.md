@@ -19,6 +19,19 @@ Add the following to the `<dependency>` section of your `pom.xml`:
 </dependency>
 ```
 
+Set Spring properties in `application.yaml`:
+
+```yaml
+school:
+  boot:
+    application:
+      name: My Cool Service
+```
+
+For preview (auto-deployed) environments activate `cloud` profile: `SPRING_PROFILES_ACTIVE=cloud`. Cloud setup includes all common cloud features.
+
+For release environments activate `cloud` and `release` profiles: `SPRING_PROFILES_ACTIVE=cloud,release`. Release setup disables security-sensitive features to emulate proper production environment.
+
 ## Extra
 
 Customize your application runtime by adding a file named `banner.txt` to the `src/main/resources` directory of your project.
@@ -40,6 +53,17 @@ Features enabled for all profiles.
   * `/actuator/commithash`
 * Enabled virtual threads.
 * Gson as JSON mapper.
+
+#### Swagger UI
+
+Swagger UI is served from `/swagger-ui.html` and OpenApi JSON is retrievable from `/v3/api-docs` endpoint.
+
+Used properties:
+* API title from `school.boot.application.name`.
+* API version from `spring.application.version`.
+    * When run in local mode (not from JAR) version will not be present on Swagger UI, because it requires `Implementation-Version` value, which is not present without `MANIFEST.MF` in resources. To see version locally run application from JAR file: `java -jar target/my-cool-service.jar`.
+
+This feature is disabled for `release` profile.
 
 ### Cloud Features
 

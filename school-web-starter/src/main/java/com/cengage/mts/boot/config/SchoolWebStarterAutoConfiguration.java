@@ -7,6 +7,7 @@ import com.cengage.mts.boot.exception.config.SchoolExceptionConfig;
 import com.cengage.mts.boot.feign.config.SchoolFeignConfig;
 import com.cengage.mts.boot.gson.SchoolGsonConfig;
 import com.cengage.mts.boot.logging.config.SchoolLoggingConfig;
+import com.cengage.mts.boot.openapi.SchoolOpenApiConfiguration;
 import com.cengage.mts.boot.web.TraceIdResponseInterceptor;
 import org.slf4j.MDC;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
@@ -30,6 +31,7 @@ import java.util.function.Supplier;
         SchoolActuatorAutoConfig.class,
         SchoolGsonConfig.class,
         SchoolCorsConfig.class,
+        SchoolOpenApiConfiguration.class,
 })
 public class SchoolWebStarterAutoConfiguration {
 
