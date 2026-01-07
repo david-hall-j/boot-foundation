@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
     <!-- Not sure that I see much / any value in declaring this parent pom -->
@@ -38,5 +36,48 @@
         <url>https://stash.cengage.com/projects/MTSBOOT/repos/school-boot/browse</url>
         <tag>HEAD</tag>
     </scm>
+
+    <distributionManagement>
+        <repository>
+            <id>cengage-releases</id>
+            <name>Cengage Releases Repository</name>
+            <url>https://artifactory.cengage.info/artifactory/cengage-releases/</url>
+        </repository>
+        <snapshotRepository>
+            <id>cengage-snapshots</id>
+            <name>Cengage Snapshots Repository</name>
+            <url>https://artifactory.cengage.info/artifactory/cengage-snapshots/</url>
+        </snapshotRepository>
+    </distributionManagement>
+
+    <repositories>
+        <repository>
+            <id>artifactory</id>
+            <name>artifactory.cengage.info-releases</name>
+            <url>https://artifactory.cengage.info/artifactory/cengage-central-maven</url>
+            <releases>
+                <enabled>true</enabled>
+                <updatePolicy>never</updatePolicy>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </repository>
+    </repositories>
+
+    <pluginRepositories>
+        <pluginRepository>
+            <id>artifactory</id>
+            <name>artifactory.cengage.info-snapshots</name>
+            <url>https://artifactory.cengage.info/artifactory/cengage-central-maven</url>
+            <releases>
+                <enabled>true</enabled>
+                <updatePolicy>never</updatePolicy>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </pluginRepository>
+    </pluginRepositories>
 
 </project>

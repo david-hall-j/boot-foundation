@@ -1,15 +1,70 @@
 # Parent POM for School Boot Jars
 
-This parent pom provides common build configuration and dependency management to its consumers.
+This parent pom provides common build configuration and dependency management to its consumers. It guarantees 
+compatible versions of Spring Boot, Spring Cloud, Spring Cloud AWS, and Spring Framework.
+
 It is intended to be inherited by any module within a School Boot web container.
+
+## Version Matrix
+
+| School Boot | [Spring Boot](https://spring.io/projects/spring-boot) | [Spring Cloud](https://spring.io/projects/spring-cloud#overview) | [Spring Cloud AWS](https://github.com/awspring/spring-cloud-aws/tree/main?tab=readme-ov-file) | [Spring Framework](https://docs.spring.io/spring-framework/reference/6.2/index.html) |
+|-------------|-------------------------------------------------------|------------------------------------------------------------------|-----------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|
+| 0.x.x       | 3.5.x                                                 | 2025.0.1                                                         | 3.4.x                                                                                         | 6.2.x                                                                                |
+
+### References
+- https://spring.io/projects/spring-cloud
+- https://github.com/spring-cloud/spring-cloud-release/wiki/Supported-Versions#supported-releases
+- https://github.com/awspring/spring-cloud-aws/tree/main?tab=readme-ov-file
+
 ## Usage
+
+Declare school-parent as the parent pom:
 
 ```xml
 <parent>
     <groupId>com.cengage.mindtapschool.boot</groupId>
     <artifactId>school-parent</artifactId>
-    <version>${school.boot.version}</version>
+    <version>x.y.z</version>
 </parent>
+```
+
+In addition to this, it is also recommended to declare a `<repositories>` section
+to ensure that your project is able to properly download / resolve the `school-parent` pom itself
+
+```xml
+<repositories>
+    <repository>
+        <id>artifactory</id>
+        <name>artifactory.cengage.info-releases</name>
+        <url>https://artifactory.cengage.info/artifactory/cengage-central-maven</url>
+        <releases>
+            <enabled>true</enabled>
+            <updatePolicy>never</updatePolicy>
+        </releases>
+        <snapshots>
+            <enabled>true</enabled>
+        </snapshots>
+    </repository>
+</repositories>
+```
+You may need to also declare the `<pluginRepositories>` section, but not always required
+
+```xml
+
+<pluginRepositories>
+    <pluginRepository>
+        <id>artifactory</id>
+        <name>artifactory.cengage.info-snapshots</name>
+        <url>https://artifactory.cengage.info/artifactory/cengage-central-maven</url>
+        <releases>
+            <enabled>true</enabled>
+            <updatePolicy>never</updatePolicy>
+        </releases>
+        <snapshots>
+            <enabled>true</enabled>
+        </snapshots>
+    </pluginRepository>
+</pluginRepositories>
 ```
 
 ### Further Configuration
