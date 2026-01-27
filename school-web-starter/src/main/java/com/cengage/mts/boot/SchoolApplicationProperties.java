@@ -7,7 +7,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 @ConfigurationProperties("school.boot.application")
 public class SchoolApplicationProperties {
     /**
-     * Human-readable name of the application.
+     * Human-readable name of the application. Used when publishing API docs
      */
     private String name;
 }
