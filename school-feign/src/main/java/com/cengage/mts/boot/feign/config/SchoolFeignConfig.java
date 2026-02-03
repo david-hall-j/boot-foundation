@@ -1,7 +1,5 @@
 package com.cengage.mts.boot.feign.config;
 
-import com.cengage.mts.boot.feign.SchoolFeignBuilder;
-import com.cengage.mts.boot.feign.SchoolFeignOauthRegistry;
 import com.cengage.mts.boot.feign.logger.SchoolFeignNormalizedLogger;
 import com.google.gson.Gson;
 import feign.Logger;
@@ -11,7 +9,6 @@ import feign.gson.GsonDecoder;
 import feign.gson.GsonEncoder;
 import feign.okhttp.OkHttpClient;
 import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.cloud.openfeign.FeignClientBuilder;
@@ -42,14 +39,6 @@ public class SchoolFeignConfig {
     public FeignClientBuilder feignClientBuilder(ApplicationContext applicationContext) {
         return new FeignClientBuilder(applicationContext);
     }
-
-    @Bean
-    @ConditionalOnBean(OAuth2AuthorizedClientManager.class)
-    public FeignClientBuilder schoolFeignBuilder(ApplicationContext applicationContext,
-                                                 SchoolFeignOauthRegistry schoolFeignOauthRegistry) {
-        return new SchoolFeignBuilder(applicationContext, schoolFeignOauthRegistry);
-    }
-
 
     // Declaring the Encoder/Decoder as Java beans explicitly ensures that the core
     // Spring framework GSON instance is used by Feign
