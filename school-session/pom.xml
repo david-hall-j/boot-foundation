@@ -29,6 +29,11 @@
             <scope>provided</scope>
         </dependency>
         <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-common</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
             <groupId>com.cengage.mindtapschool.boot</groupId>
             <artifactId>school-test</artifactId>
         </dependency>
