@@ -30,7 +30,7 @@
         can lead to ambiguity in the build -->
         <start-class />
         <spring-boot.run.main-class>${start-class}</spring-boot.run.main-class>
-        <spring-boot.version>3.5.5</spring-boot.version>
+        <spring-boot.version>3.5.11</spring-boot.version>
         <spring-cloud.version>2025.0.1</spring-cloud.version>
         <spring-cloud-aws.version>3.4.0</spring-cloud-aws.version>
         <!-- Re-declaring lombok version was the only way I could find to ensure that the
