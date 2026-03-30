@@ -1,3 +1,14 @@
+# 0.4
+###### 2026-03-30
+
+- Pull request #39: IREP-609 - added validation messages
+- Pull request #35: MTS-29546 fixed high severity snyk issues
+- Pull request #33: IREP-732 - hiding CiamSession from Swagger UI
+- Pull request #30: [NO JIRA] Minor cleanup for validation
+- Pull request #31: [NO JIRA] Removing OK Client
+- Pull request #14: [NO JIRA] further compartmentalization of oauth beans
+- Pull request #28: [NO JIRA] Adding test json loader util
+
 # 0.3
 ###### 2026-01-07
 
