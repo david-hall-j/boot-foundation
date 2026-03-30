@@ -1,5 +1,6 @@
 package com.cengage.mts.boot.config;
 
+import com.cengage.mts.boot.validation.SchoolValidationConfig;
 import com.cengage.iam.spring.boot.logging.filter.Constants;
 import com.cengage.mts.boot.actuator.config.SchoolActuatorAutoConfig;
 import com.cengage.mts.boot.cors.SchoolCorsConfig;
@@ -32,6 +33,7 @@ import java.util.function.Supplier;
         SchoolGsonConfig.class,
         SchoolCorsConfig.class,
         SchoolOpenApiConfiguration.class,
+        SchoolValidationConfig.class,
 })
 public class SchoolWebStarterAutoConfiguration {
 

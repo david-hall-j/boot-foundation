@@ -15,3 +15,9 @@ management:
     web:
       exposure:
         include: health,version,commithash
+
+school:
+  boot:
+    validation:
+      messages:
+        enabled: true

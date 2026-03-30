@@ -65,6 +65,36 @@ Used properties:
 
 This feature is disabled for `release` profile.
 
+#### Validation Messages in Response
+
+To simplify working with HTTP API, request validation errors are supplied with 400 responses in the following format:
+
+```json
+{
+    "error": "Bad Request",
+    "violations": {
+        "body.<field>": [
+            "<violation>"
+        ],
+        "header.<name>": [
+            "<violation>"
+        ],
+        "query.<name>": [
+            "<violation>"
+        ],
+        "cookie.<name>": [
+            "<violation>"
+        ],
+    }
+}
+```
+
+Known limitations (contributions are welcome):
+* No [`@MatrixVariable`](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/matrix-variables.html) support
+* No [`@RequestPart`](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/multipart-forms.html) support
+
+This feature is disabled for `release` profile.
+
 ### Cloud Features
 
 Features enabled with `cloud` Spring profile.

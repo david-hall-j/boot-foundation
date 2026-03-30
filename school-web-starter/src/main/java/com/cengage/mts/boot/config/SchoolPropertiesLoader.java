@@ -23,7 +23,7 @@ public class SchoolPropertiesLoader implements EnvironmentPostProcessor {
     private static final Map<String, ProfileProps> PROPERTIES = Map.of(
             DEFAULT_PROFILE, new ProfileProps("schoolDefaultProperties", "school-boot.yaml"),
             CLOUD_PROFILE, new ProfileProps("schoolCloudProperties", "school-boot-cloud.yaml"),
-            RELEASE_PROFILE, new ProfileProps("chassisReleaseProperties", "school-boot-release.yaml")
+            RELEASE_PROFILE, new ProfileProps("schoolReleaseProperties", "school-boot-release.yaml")
     );
 
     @Override

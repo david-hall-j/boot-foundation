@@ -2,6 +2,7 @@ package com.cengage.mts.boot.feign.config;
 
 import com.cengage.mts.boot.feign.SchoolFeignBuilder;
 import com.cengage.mts.boot.feign.SchoolFeignOauthRegistry;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.cloud.openfeign.FeignClientBuilder;
 import org.springframework.context.ApplicationContext;
@@ -14,14 +15,16 @@ import org.springframework.security.oauth2.client.OAuth2AuthorizedClientManager;
 public class SchoolFeignOauth2Config {
 
     @Bean
-    public SchoolFeignOauthRegistry schoolFeignOauthRegistry(SchoolFeignClientProperties schoolFeignClientProperties,
-                                                             OAuth2AuthorizedClientManager authorizedClientManager) {
+    @ConditionalOnBean(OAuth2AuthorizedClientManager.class)
+    SchoolFeignOauthRegistry schoolFeignOauthRegistry(SchoolFeignClientProperties schoolFeignClientProperties,
+                                                      OAuth2AuthorizedClientManager authorizedClientManager) {
         return new SchoolFeignOauthRegistry(schoolFeignClientProperties, authorizedClientManager);
     }
 
     @Bean
-    public FeignClientBuilder schoolFeignBuilder(ApplicationContext applicationContext,
-                                                 SchoolFeignOauthRegistry schoolFeignOauthRegistry) {
+    @ConditionalOnBean(OAuth2AuthorizedClientManager.class)
+    FeignClientBuilder schoolFeignBuilder(ApplicationContext applicationContext,
+                                          SchoolFeignOauthRegistry schoolFeignOauthRegistry) {
         return new SchoolFeignBuilder(applicationContext, schoolFeignOauthRegistry);
     }
 
